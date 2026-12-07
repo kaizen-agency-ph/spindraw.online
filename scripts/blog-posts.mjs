@@ -58,8 +58,8 @@ export const POSTS = [
     cta: {
       heading: 'Run a game draw that’s actually fair',
       text: 'Race balls or horses, or start a pixel battle. Every entry gets exactly its share of the chance, and anyone can check the result.',
-      primary: { label: 'Start a fair ball race', href: '/app.html?mode=race' },
-      secondary: { label: 'Try the pixel battle', href: '/app.html?mode=battle' },
+      primary: { label: 'Start a fair ball race', href: '/ball-race-name-picker/' },
+      secondary: { label: 'Try the pixel battle', href: '/battle-royale-name-picker/' },
     },
   },
   {
@@ -130,8 +130,8 @@ export const POSTS = [
     cta: {
       heading: 'Run your New Year lucky draw',
       text: 'Paste your guest list, turn on the New Year theme and let gold horses race for the prizes. Free, and no sign-up.',
-      primary: { label: 'Start a New Year horse race', href: '/app.html?mode=horse&theme=newyear' },
-      secondary: { label: 'Spin a New Year wheel', href: '/app.html?mode=wheel&theme=newyear' },
+      primary: { label: 'Start a New Year horse race', href: '/horse-race-name-picker/?theme=newyear' },
+      secondary: { label: 'Spin a New Year wheel', href: '/random-name-picker/?theme=newyear' },
     },
   },
   {
@@ -203,8 +203,8 @@ export const POSTS = [
     cta: {
       heading: 'Run your Christmas draw with reindeer',
       text: 'Paste your staff list, turn on the Christmas theme and let the reindeer race for the prizes. Free, and no sign-up.',
-      primary: { label: 'Start a reindeer race', href: '/app.html?mode=horse&theme=christmas' },
-      secondary: { label: 'Spin a Christmas wheel', href: '/app.html?mode=wheel&theme=christmas' },
+      primary: { label: 'Start a reindeer race', href: '/horse-race-name-picker/?theme=christmas' },
+      secondary: { label: 'Spin a Christmas wheel', href: '/random-name-picker/?theme=christmas' },
     },
   },
   {
@@ -262,7 +262,7 @@ export const POSTS = [
       heading: 'Draw your Secret Santa names fairly',
       text: 'Make a random gift chain in under a minute: nobody gets themselves, and you get a link that proves it wasn’t arranged.',
       primary: { label: 'Read the name-draw guide', href: '/secret-santa-name-picker/' },
-      secondary: { label: 'Open the Christmas wheel', href: '/app.html?mode=wheel&theme=christmas' },
+      secondary: { label: 'Open the Christmas wheel', href: '/random-name-picker/?theme=christmas' },
     },
   },
   {
@@ -318,8 +318,8 @@ export const POSTS = [
     cta: {
       heading: 'Pick your giveaway winner in front of everyone',
       text: 'Paste your entries, lock the list and draw live. Then share a link that lets anyone check the result.',
-      primary: { label: 'Open the name picker', href: '/app.html?mode=wheel' },
-      secondary: { label: 'Make it a ball race', href: '/app.html?mode=race' },
+      primary: { label: 'Open the name picker', href: '/random-name-picker/' },
+      secondary: { label: 'Make it a ball race', href: '/ball-race-name-picker/' },
     },
   },
   {
@@ -391,8 +391,8 @@ export const POSTS = [
     cta: {
       heading: 'Try all six ways to pick a winner',
       text: 'Spin the wheel, pull a slot machine, race balls or horses, start a pixel battle or run a bracket. Same fair draw, six ways to reveal it.',
-      primary: { label: 'Start a pixel battle', href: '/app.html?mode=battle' },
-      secondary: { label: 'Try the horse race', href: '/app.html?mode=horse' },
+      primary: { label: 'Start a pixel battle', href: '/battle-royale-name-picker/' },
+      secondary: { label: 'Try the horse race', href: '/horse-race-name-picker/' },
     },
   },
   {
@@ -457,8 +457,8 @@ export const POSTS = [
     cta: {
       heading: 'Draw your baby shower raffle winners',
       text: 'Type your guests’ names, give extra entries for extra packs, and race pastel eggs to find the winners. Free, and no sign-up.',
-      primary: { label: 'Start a pastel egg race', href: '/app.html?mode=race&theme=easter' },
-      secondary: { label: 'Spin the wheel instead', href: '/app.html?mode=wheel' },
+      primary: { label: 'Start a pastel egg race', href: '/ball-race-name-picker/?theme=easter' },
+      secondary: { label: 'Spin the wheel instead', href: '/random-name-picker/' },
     },
   },
 ];

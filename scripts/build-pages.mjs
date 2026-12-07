@@ -4,6 +4,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { GAME_GUIDES, GAME_TABLE } from './game-pages.mjs';
+import { RELATED } from './related.mjs';
 import { jsVersions, importMapTag, stampScripts } from './js-versions.mjs';
 import { POSTS, AUTHOR } from './blog-posts.mjs';
 import { dirname, join } from 'node:path';
@@ -77,7 +78,7 @@ const GUIDES = [
 <h2>Make it look like your company</h2>
 <p>In the Style tab, use your brand colours, put your logo in the middle of the wheel and add a background image. Your employee list is never uploaded: it stays in your browser.</p>
 <h2>A note on the rules</h2>
-<p>Free raffles for employees are usually simple. If people buy tickets, for example for a charity raffle, many countries and states require a licence or permit. Check the rules where you are. This guide isn’t legal advice.</p>`,
+<p>Free raffles for employees are usually simple. If people buy tickets, for example for a charity raffle, many countries and states require a licence or permit. In the UK, for example, the Gambling Commission explains <a href="https://www.gamblingcommission.gov.uk/public-and-players/guide/page/types-of-lottery-you-can-run-without-a-licence" rel="noopener">which raffles and lotteries you can run without a licence</a>. Check the rules where you are. This guide isn’t legal advice.</p>`,
     faq: [
       ['Do employees need to sign up?', 'No. Only the organiser opens SpinDraw. Everyone else just watches the shared screen or the projector.'],
       ['Is our employee list uploaded anywhere?', 'No. Names are stored only in the organiser’s browser. They are shared only if you choose to send a verify link or proof file.'],
@@ -94,9 +95,9 @@ const GUIDES = [
     lede: 'Draw names for Secret Santa, Kris Kringle, Wichteln, Amigo Secreto or a white elephant swap, for family, friends or the office, in a way nobody can call unfair.',
     body: `
 <h2>The easiest fair method: a random gift chain</h2>
-<p>Instead of pulling names from a hat (and starting over when someone draws themselves), let the wheel put everyone in a random order. Then each person gives a gift to the next person in the order, and the last person gives to the first.</p>
+<p>Instead of the classic <a href="https://en.wikipedia.org/wiki/Secret_Santa" rel="noopener">Secret Santa</a> draw from a hat (and starting over when someone pulls their own name), let the wheel put everyone in a random order. Then each person gives a gift to the next person in the order, and the last person gives to the first.</p>
 <ol>
-  <li>Open the <a href="/app.html">wheel</a> and add everyone’s name, one per line.</li>
+  <li>Open the <a href="/random-name-picker/">wheel</a> and add everyone’s name, one per line.</li>
   <li>Leave the Prizes tab empty and keep <strong>Remove winners</strong> on.</li>
   <li>Spin until the wheel is empty. Press C after each name to move on.</li>
   <li>Download the <strong>Results CSV</strong>. The draw order is your chain: #1 gives to #2, #2 gives to #3, and the last person gives to #1.</li>
@@ -134,7 +135,7 @@ const GUIDES = [
     body: `
 <h2>How to use it in class</h2>
 <ol>
-  <li>Open the <a href="/app.html">wheel</a> and paste your class list, one name per line.</li>
+  <li>Open the <a href="/random-name-picker/">wheel</a> and paste your class list, one name per line.</li>
   <li>Click <strong>Present</strong> for a clean view of the wheel on the projector or smartboard, or share your screen in your online class.</li>
   <li>Press Space to spin, then C to move on. With <strong>Remove winners</strong> on, each student is picked once. When everyone has had a turn, click <strong>New raffle</strong> in the Draw tab to start again.</li>
   <li>For quick picks, set the spin length to 3 seconds in the Style tab.</li>
@@ -181,7 +182,7 @@ const GUIDES = [
 <h2>Giving some people extra entries</h2>
 <p>To reward loyal followers, for example people who shared the post, write <em>Maria Santos x3</em> in the one-name-per-line format. Maria gets three entries: her slice is three times bigger, and so are her odds. The verify page lists every weight, so it stays transparent.</p>
 <h2>Check the rules before tying entries to purchases</h2>
-<p>A free giveaway is usually simple. A raffle where buying something earns entries is a <strong>sales promotion</strong> in many countries, and selling raffle “slots” can be treated as gambling. In the Philippines, sales promotions generally need a DTI permit, applied for before the promo starts, and paid raffles without a license can break gambling laws. Rules differ by country and change over time, so check with the DTI or a lawyer before you run a purchase-linked raffle. This guide isn’t legal advice.</p>`,
+<p>A free giveaway is usually simple. A raffle where buying something earns entries is a <strong>sales promotion</strong> in many countries, and selling raffle “slots” can be treated as gambling. In the Philippines, sales promotions generally need a DTI permit, applied for before the promo starts, and paid raffles without a license can break gambling laws. Rules differ by country and change over time, so check with the <a href="https://www.dti.gov.ph/dti-consumer-space/dti-newly-accredited-licensed-business/dti-sales-promotion-application" rel="noopener">DTI’s sales promotion application process</a> or a lawyer before you run a purchase-linked raffle. Facebook adds its own rules: Meta’s <a href="https://www.facebook.com/policies_center/pages_groups_events" rel="noopener">Pages, Groups and Events policies</a> say a promotion run from a Page must follow the law where you run it. This guide isn’t legal advice.</p>`,
     faq: [
       ['Do I need to connect my Facebook account?', 'No. SpinDraw never asks for a Facebook login. You copy the comments yourself and paste them in.'],
       ['Can I only count comments with a hashtag?', 'Yes. In the “Copied comments” format, type one or more keywords (comma-separated) and comments without them are skipped. The page tells you how many were skipped.'],
@@ -201,10 +202,10 @@ const GUIDES = [
 <ol>
   <li>Open the <a href="/app.html">control panel</a>, go to the <strong>Stream</strong> tab and choose <strong>9:16 (TikTok, Reels, Shorts)</strong>.</li>
   <li>Copy the overlay URL.</li>
-  <li>In <strong>TikTok LIVE Studio</strong>, add a <em>Link</em> source and paste the URL at 1080×1920. In <strong>OBS</strong>, add a <em>Browser</em> source with the same size.</li>
+  <li>In <strong>TikTok LIVE Studio</strong>, add a <em>Link</em> source and paste the URL at 1080×1920. In <strong>OBS</strong>, add a <a href="https://obsproject.com/kb/browser-source" rel="noopener">Browser source</a> with the same size.</li>
   <li>Keep the control panel open in your browser. The overlay follows every spin automatically.</li>
 </ol>
-<p>If a link source shows up blank or tiny in TikTok LIVE Studio, run the overlay in OBS instead and send OBS to TikTok with the OBS Virtual Camera.</p>
+<p>New to going live? TikTok’s help centre explains <a href="https://support.tiktok.com/en/live-gifts-wallet/tiktok-live/tiktok-live" rel="noopener">what TikTok LIVE is and how it works</a>. If a link source shows up blank or tiny in TikTok LIVE Studio, run the overlay in OBS instead and send OBS to TikTok with the OBS Virtual Camera.</p>
 <h2>Collecting TikTok entries</h2>
 <p>TikTok comments scroll away fast. Two reliable options:</p>
 <ul>
@@ -231,7 +232,7 @@ const GUIDES = [
 <ol>
   <li>Open the <a href="/app.html">control panel</a> and go to the <strong>Stream</strong> tab.</li>
   <li>Pick a layout (16:9 or 9:16) and a background: transparent for OBS/Streamlabs, green for chroma key, dark for screen sharing.</li>
-  <li>In OBS: <em>Sources → + → Browser</em>, paste the URL, set 1920×1080 (or 1080×1920). In Streamlabs: <em>Add Source → Browser Source</em>.</li>
+  <li>In <a href="https://obsproject.com/" rel="noopener">OBS Studio</a>: <em>Sources → + → Browser</em>, paste the URL, set 1920×1080 (or 1080×1920). OBS’s own <a href="https://obsproject.com/kb/browser-source" rel="noopener">Browser Source guide</a> explains every setting. In Streamlabs: <em>Add Source → Browser Source</em>.</li>
   <li>The pill at the top of the control panel turns green when the overlay is connected.</li>
 </ol>
 <h2>What shows on stream</h2>
@@ -268,9 +269,11 @@ const GUIDES = [
   <li>Lock, take a salt word from chat, and press Space.</li>
 </ol>
 <h2>Members and super chats</h2>
-<p>To reward channel members, add them on separate lines with a multiplier, such as <em>@gamerjoe x3</em>. Their slice grows and so do their odds. The verify page lists every entry with its weight, so it stays transparent.</p>
+<p>To reward channel members or <a href="https://support.google.com/youtube/answer/7288782" rel="noopener">Super Chat</a> supporters, add them on separate lines with a multiplier, such as <em>@gamerjoe x3</em>. Their slice grows and so do their odds. The verify page lists every entry with its weight, so it stays transparent.</p>
 <h2>Sharing the result</h2>
-<p>YouTube live chat messages are capped at 200 characters, which is too short for most verify links. Post the link in the video description or a pinned comment instead. Regular YouTube comments allow much longer text.</p>`,
+<p>YouTube live chat messages are capped at 200 characters, which is too short for most verify links. Post the link in the video description or a pinned comment instead. Regular YouTube comments allow much longer text.</p>
+<h2>Follow YouTube’s contest rules</h2>
+<p>If you run the giveaway as a contest, read <a href="https://support.google.com/youtube/answer/1620498" rel="noopener">YouTube’s contest policies and guidelines</a> first. Among other things, they ask you to publish official rules for the contest. A locked list and a verify link make the draw itself easy to show was fair.</p>`,
     faq: [
       ['Can it pull YouTube chat automatically?', 'Not yet. For now you paste the chat. Automatic YouTube and Twitch chat import is on the roadmap.'],
       ['Will duplicate names count twice?', 'Not with “One entry per person” on. Names are compared ignoring capital letters and extra spaces.'],
@@ -282,7 +285,6 @@ const GUIDES = [
     nav: 'Name picker alternatives compared',
     published: '2026-11-05',
     updated: '2026-11-22',
-    related: ['wheel-of-names-alternative', 'picker-wheel-alternative', 'ball-race-name-picker'],
     title: 'Best Random Name Picker Alternatives, Compared (2026) | SpinDraw',
     description: 'Wheel of Names, Picker Wheel, Roulette Rush, Namebrawl, Uplup and more compared: price, limits, games, fair odds, and which one suits your draw.',
     h1: 'Random name picker alternatives, compared',
@@ -343,7 +345,6 @@ const GUIDES = [
     slug: 'picker-wheel-alternative',
     nav: 'Picker Wheel alternative',
     updated: '2026-11-05',
-    related: ['random-name-picker-alternatives', 'wheel-of-names-alternative', 'random-name-picker'],
     title: 'Picker Wheel Alternative for Raffles and Name Games | SpinDraw',
     description: 'Comparing Picker Wheel and SpinDraw: wheel modes, ads, saved files, name race games and verifiable draws, plus when you should stay with Picker Wheel.',
     h1: 'A Picker Wheel alternative for raffles and name games',
@@ -385,7 +386,6 @@ const GUIDES = [
     slug: 'wheel-of-names-alternative',
     updated: '2026-11-05',
     published: '2026-10-20',
-    related: ['random-name-picker-alternatives', 'picker-wheel-alternative', 'ball-race-name-picker'],
     nav: 'Wheel of Names alternative',
     title: 'Wheel of Names Alternative for Fair Raffles | SpinDraw',
     description: 'A Wheel of Names alternative for raffles people trust: verifiable draws, paste names or comments, several prizes, claim timers and a stream overlay. Free.',
@@ -712,6 +712,23 @@ const longDate = d => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { d
 const words = html => html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const postWords = p => words(p.answer + ' ' + p.body + ' ' + p.faq.flat().join(' '));
 const minutes = p => Math.max(1, Math.round(postWords(p) / 220));
+// ---------- related pages (scripts/related.mjs) ----------
+function relPage(key) {
+  if (key.startsWith('blog/')) {
+    const p = POSTS.find(x => x.slug === key.slice(5));
+    if (!p) throw new Error(`related.mjs: no post ${key}`);
+    return { href: `/blog/${p.slug}/`, title: p.h1.replace(/^./, ch => ch.toUpperCase()), desc: p.description, go: 'Read →', post: p };
+  }
+  const g = GUIDES.find(x => x.slug === key);
+  if (!g) throw new Error(`related.mjs: no page ${key}`);
+  return { href: `/${g.slug}/`, title: g.nav.replace(/^./, ch => ch.toUpperCase()), desc: g.description, go: g.play ? 'Play →' : 'Read →' };
+}
+const related = key => {
+  if (!RELATED[key]) throw new Error(`related.mjs: add an entry for ${key}`);
+  return RELATED[key].map(relPage);
+};
+const relCard = r => `<a class="card" href="${r.href}"><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><span class="go">${r.go}</span></a>`;
+
 const postCard = p => `<a class="card post-card" href="/blog/${p.slug}/"><img src="${p.cover}" alt="" width="1200" height="750" loading="lazy"><p class="post-card-meta"><time datetime="${p.date}">${longDate(p.date)}</time> · ${minutes(p)} min read</p><h3>${esc(p.h1)}</h3><p>${esc(p.description)}</p><span class="go">Read the post →</span></a>`;
 const blogLatest = POSTS.map(p => p.updated).sort().at(-1);
 
@@ -985,7 +1002,7 @@ for (const g of GUIDES.filter(x => !x.play)) {
     author: { '@type': 'Organization', name: 'SpinDraw', url: SITE + '/' },
     publisher: { '@type': 'Organization', name: 'SpinDraw', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } },
   };
-  const more = g.related ? g.related.map(slug => GUIDES.find(o => o.slug === slug)) : others.slice(0, 3);
+  const more = related(g.slug);
   write(`${g.slug}/index.html`, `${head({ title: g.title, description: g.description, path, extra: [ld(crumbs), ...(article ? [ld(article)] : []), ld(faqLd(g.faq))].join('\n  ') })}
 <body>${header}
   <main class="page">
@@ -994,19 +1011,19 @@ for (const g of GUIDES.filter(x => !x.play)) {
       <h1>${esc(g.h1)}</h1>
       <p>${esc(g.lede)}</p>
       ${g.updated ? `<p class="small">Last checked <time datetime="${g.updated}">${new Date(`${g.updated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>` : ''}
-      <div class="cta"><a class="btn primary big" href="/app.html">Open the raffle wheel</a><a class="btn big" href="/#how">How SpinDraw works</a></div>
+      <div class="cta"><a class="btn primary big" href="/random-name-picker/">Open the raffle wheel</a><a class="btn big" href="/#how">How SpinDraw works</a></div>
     </section>
     <article class="prose">${g.body}
       <h2>Questions</h2>
       ${faqHtml(g.faq)}
     </article>
     <section class="section" style="margin-top:48px">
-      <div class="section-head"><h2>More guides</h2></div>
-      <div class="grid">${more.map(o => `<a class="card" href="/${o.slug}/"><h3>${esc(o.nav)}</h3><p>${esc(o.description)}</p><span class="go">Read →</span></a>`).join('')}</div>
+      <div class="section-head"><h2>Related guides and ideas</h2></div>
+      <div class="grid${more.length % 2 ? '' : ' two'}">${more.map(relCard).join('')}</div>
     </section>
     <div class="cta-band">
       <div><h2>Run your raffle now</h2><p>Free, no sign-up, nothing to install.</p></div>
-      <a class="btn primary big" href="/app.html">Open the wheel</a>
+      <a class="btn primary big" href="/random-name-picker/">Open the wheel</a>
     </div>
   </main>${footer}
 </body>
@@ -1055,7 +1072,7 @@ write('about/index.html', `${head({
         <h2>So why does this exist?</h2>
         <p>Picking a winner sounds easy until there’s a prize on the line. Someone always asks, “Wait, was that rigged?” Usually as a joke. Usually.</p>
         <p>So SpinDraw locks the list before the draw and gives you a link that lets anyone replay the result. Fewer raised eyebrows, more cheering.</p>
-        <p>Then I figured that if everyone’s already watching, the draw might as well be fun. That’s how a tidy little wheel gained a ball race, a horse race, a pixel battle, a slot machine, a bracket and, most recently, a whole game of bingo. No pixel fighters were permanently harmed. They’re all back for your next raffle.</p>
+        <p>Then I figured that if everyone’s already watching, the draw might as well be fun. That’s how a tidy little <a href="/random-name-picker/">wheel</a> gained a <a href="/ball-race-name-picker/">ball race</a>, a <a href="/horse-race-name-picker/">horse race</a>, a <a href="/battle-royale-name-picker/">pixel battle</a>, a <a href="/slot-machine-name-picker/">slot machine</a>, a <a href="/random-bracket-generator/">bracket</a> and, most recently, a whole game of <a href="/online-bingo/">bingo</a>. No pixel fighters were permanently harmed. They’re all back for your next raffle.</p>
         <h2>A bit about me</h2>
         <p>I’m a marketer and web builder from Malaybalay City, in Bukidnon, Philippines. I call myself the technician who became a marketer: I studied IT, then spent the last seven years or so working on marketing and the web with clients around the world.</p>
         <p>You can see the full story on <a href="https://vincentbenlot.site">my personal site</a>, which has a little game where you walk my pixel self through my career. Yes, I have a pixel problem.</p>
@@ -1163,7 +1180,7 @@ write('draw-expired/index.html', `${head({
 
 
 for (const p of POSTS) {
-  const path = `/blog/${p.slug}/`, others = POSTS.filter(o => o !== p).slice(0, 3);
+  const path = `/blog/${p.slug}/`, rel = related(`blog/${p.slug}`), others = rel.filter(r => r.post).slice(0, 3).map(r => r.post), guides = rel.filter(r => !r.post);
   const person = { '@type': 'Person', name: AUTHOR.name, url: SITE + AUTHOR.url };
   const schema = [
     {
@@ -1219,6 +1236,7 @@ for (const p of POSTS) {
     <section class="section">
       <div class="section-head"><h2>Keep reading</h2></div>
       <div class="grid">${others.map(postCard).join('')}</div>
+      ${guides.length ? `<p class="related-links"><span>Related guides:</span> ${guides.map(r => `<a href="${r.href}">${esc(r.title)}</a>`).join(' · ')}</p>` : ''}
       <p class="more-link"><a href="/blog/">All posts and resources →</a></p>
     </section>
   </main>${footer}
@@ -1298,7 +1316,7 @@ write('404.html', `${head({ title: 'Page not found | SpinDraw', description: 'Th
       <div class="kicker">404</div>
       <h1>That page isn’t on the wheel</h1>
       <p>The link may be mistyped, or the page has moved. Here are the places people usually look for:</p>
-      <div class="cta"><a class="btn primary big" href="/app.html">Open the raffle wheel</a><a class="btn big" href="/">Go to the home page</a></div>
+      <div class="cta"><a class="btn primary big" href="/random-name-picker/">Open the raffle wheel</a><a class="btn big" href="/">Go to the home page</a></div>
     </section>
     <section class="section">
       <div class="grid">${GUIDES.map(g => `<a class="card" href="/${g.slug}/"><h3>${esc(g.nav)}</h3><p>${esc(g.description)}</p><span class="go">Read →</span></a>`).join('')}</div>
@@ -1308,22 +1326,6 @@ write('404.html', `${head({ title: 'Page not found | SpinDraw', description: 'Th
 </html>
 `);
 
-// lastmod only where we know the real date: a build date on every page would be meaningless.
-const urls = [
-  ['/', '1.0'],
-  ['/app.html', '0.9'],
-  ['/blog/', '0.7', blogLatest],
-  ...POSTS.map(p => [`/blog/${p.slug}/`, '0.7', p.updated]),
-  ...GUIDES.map(g => [`/${g.slug}/`, '0.8', g.updated]),
-  ['/patch-notes/', '0.5', patchLatest],
-  ['/about/', '0.5'],
-  ['/privacy.html', '0.2'],
-];
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, p, d]) => `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<priority>${p}</priority></url>`).join('\n')}
-</urlset>
-`);
 // llms.txt: a plain-text map of the site for AI assistants and answer engines.
 write('llms.txt', `# SpinDraw
 
@@ -1415,7 +1417,49 @@ ${g.play === 'bingo' ? '' : `      <h2>Which SpinDraw game should you use?</h2>
       <div class="section-head"><h2>More ways to pick a winner</h2></div>
       <div class="grid">${others.map(o => `<a class="card" href="/${o.slug}/"><h3>${esc(cap(o.nav))}</h3><p>${esc(o.description)}</p><span class="go">Play →</span></a>`).join('')}</div>
     </section>
+    <section class="section">
+      <div class="section-head"><h2>Guides and ideas</h2></div>
+      <div class="grid">${related(g.slug).map(relCard).join('')}</div>
+    </section>
   </div>${footer.replace(/\s*<script type="module" src="[^"]*theme\.js[^"]*"><\/script>/, '')}`);
   write(`${g.slug}/index.html`, html);
 }
+
+// ---------- sitemap ----------
+// Written last, once every page exists. Each URL's lastmod is the day its content last changed,
+// tracked in scripts/page-dates.json by a fingerprint of the page with the parts that change
+// site-wide (header, footer, banner, scripts, file versions) taken out. So a JS fix or a new
+// menu link doesn't make every page look "updated", but a real edit to a page does.
+const SITEMAP = [
+  ['/', '1.0'],
+  ['/app.html', '0.9'],
+  ['/blog/', '0.7'],
+  ...POSTS.map(p => [`/blog/${p.slug}/`, '0.7']),
+  ...GUIDES.map(g => [`/${g.slug}/`, '0.8']),
+  ['/patch-notes/', '0.5'],
+  ['/about/', '0.5'],
+  ['/privacy.html', '0.2'],
+];
+const DATES_FILE = join(ROOT, 'scripts/page-dates.json');
+const fileFor = u => join(ROOT, u.endsWith('/') ? `${u}index.html` : u);
+const pageKey = html => createHash('sha256').update(html
+  .replace(/<header[\s\S]*?<\/header>/g, '').replace(/<footer[\s\S]*?<\/footer>/g, '')
+  .replace(/<!--banner(-head)?-->[\s\S]*?<!--\/banner(-head)?-->/g, '')
+  .replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
+  .replace(/\?v=[0-9a-f]{6,}/g, '').replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16);
+const today = new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD in the builder's time zone
+let dates = {};
+try { dates = JSON.parse(readFileSync(DATES_FILE, 'utf8')); } catch {}
+const nextDates = {};
+for (const [u] of SITEMAP) {
+  const key = pageKey(readFileSync(fileFor(u), 'utf8'));
+  nextDates[u] = dates[u]?.key === key ? dates[u] : { key, date: today };
+}
+writeFileSync(DATES_FILE, `${JSON.stringify(nextDates, null, 2)}\n`);
+const urls = SITEMAP.map(([u, p]) => [u, p, nextDates[u].date]);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, p, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod><priority>${p}</priority></url>`).join('\n')}
+</urlset>
+`);
 console.log(`built index + ${GUIDES.length} guides + ${POSTS.length} posts + feed + sitemap (${urls.length} urls)`);

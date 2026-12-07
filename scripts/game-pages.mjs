@@ -42,7 +42,7 @@ export const GAME_GUIDES = [
   <li><strong>Teams and families:</strong> who goes first, who hosts next, who pays for dinner, or a <a href="/secret-santa-name-picker/">Secret Santa</a> order.</li>
 </ul>
 <h2>Is the wheel really random?</h2>
-<p>Each pick comes from a cryptographic HMAC-SHA256 of a 256-bit random seed, never from <code>Math.random()</code>. Lock the list first and the wheel shows a code that commits to the list and the secret seed before anything spins. Afterwards, the verify link lets anyone re-run every pick and check it came from that locked list.</p>
+<p>Each pick comes from a cryptographic <a href="https://www.rfc-editor.org/rfc/rfc2104" rel="noopener">HMAC</a>-SHA256 of a 256-bit random seed, never from <code>Math.random()</code>, which <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random" rel="noopener">isn’t meant for anything security-related</a>. Lock the list first and the wheel shows a code that commits to the list and the secret seed before anything spins. Afterwards, the verify link lets anyone re-run every pick and check it came from that locked list.</p>
 <h2>Tips</h2>
 <ul>
   <li>Long names are shortened on their slice, but the winner card always shows the full name.</li>
@@ -87,7 +87,7 @@ export const GAME_GUIDES = [
     ],
     body: `
 <h2>Use a marble race for your fantasy draft order</h2>
-<p>A marble race is a popular way for fantasy football, basketball and baseball leagues to set the draft order, because everyone can watch their own marble. To get the whole order:</p>
+<p>A <a href="https://en.wikipedia.org/wiki/Marble_racing" rel="noopener">marble race</a> is a popular way for fantasy football, basketball and baseball leagues to set the draft order, because everyone can watch their own marble. To get the whole order:</p>
 <ol>
   <li>Paste every manager or team name, one per line.</li>
   <li>Set <strong>How many winners?</strong> to the number of teams, up to 50.</li>
@@ -95,7 +95,7 @@ export const GAME_GUIDES = [
   <li>Start the race. The first marble across gets the first pick, the second gets the next, and so on.</li>
   <li>Save the order with <strong>Results CSV</strong>, and share the verify link with the league.</li>
 </ol>
-<p>For a snake draft, use the finishing order for round one; your league app reverses it each round.</p>
+<p>For a <a href="https://en.wikipedia.org/wiki/Fantasy_football_(gridiron)" rel="noopener">snake draft</a>, use the finishing order for round one; your league app reverses it each round.</p>
 <h2>What people see</h2>
 <ul>
   <li>A name above every marble, so everyone can follow their own</li>
@@ -153,7 +153,7 @@ export const GAME_GUIDES = [
   <li>Lock the list, start the race and share your screen on the league call.</li>
   <li>Save the order with <strong>Results CSV</strong> and post the verify link in the group chat.</li>
 </ol>
-<p>For a snake draft, the finishing order is round one; your league app reverses it each round.</p>
+<p>For a <a href="https://en.wikipedia.org/wiki/Fantasy_football_(gridiron)" rel="noopener">snake draft</a>, the finishing order is round one; your league app reverses it each round.</p>
 <h2>What people see</h2>
 <ul>
   <li>A horse and jockey for each person, with coat and silks based on their name</li>
@@ -203,6 +203,7 @@ export const GAME_GUIDES = [
     ],
     body: `
 <h2>How the fights play out</h2>
+<p>It works like a <a href="https://en.wikipedia.org/wiki/Battle_royale_game" rel="noopener">battle royale game</a>: everyone starts in one arena, a zone closes in, and the last ones standing win.</p>
 <ul>
   <li>Every person gets their own look, with a body, hat and weapon based on their name</li>
   <li>Fighters think for themselves: they pick targets, circle, dodge, block, counter and back off when hurt</li>
@@ -261,7 +262,7 @@ export const GAME_GUIDES = [
   <li>A coin shower and a jackpot jingle for the winner</li>
 </ul>
 <h2>A fruit machine name picker for classrooms</h2>
-<p>Teachers have used fruit-machine style name pickers for years to choose who answers next. This one runs in the browser with nothing to install and no slides to build: paste the class list, put it on the board with <strong>Present</strong>, and pull. Keep <strong>Remove winners</strong> on and each student is picked only once until you start a new round. More ideas are in the <a href="/classroom-name-picker/">classroom guide</a>.</p>
+<p>Teachers have used <a href="https://en.wikipedia.org/wiki/Slot_machine" rel="noopener">fruit-machine</a> style name pickers for years to choose who answers next. This one runs in the browser with nothing to install and no slides to build: paste the class list, put it on the board with <strong>Present</strong>, and pull. Keep <strong>Remove winners</strong> on and each student is picked only once until you start a new round. More ideas are in the <a href="/classroom-name-picker/">classroom guide</a>.</p>
 <h2>Big lists and many prizes</h2>
 <p>The races and battles top out at 100 names, but the slot machine takes lists of any length, so it suits company-wide draws, big giveaways and long class lists. For many prizes, set up to 50 winners: pulls get a little quicker when there are lots of them, and each one is matched to the next prize on your list.</p>
 <h2>Is the slot machine fair?</h2>
@@ -312,7 +313,7 @@ export const GAME_GUIDES = [
   <li>Seasonal themes that dress the fighters up for Christmas, Halloween and more</li>
 </ul>
 <h2>Bracket sizes and byes</h2>
-<p>A single-elimination bracket needs a power of two: 4, 8, 16, 32 or 64 places. When your list is in between, some names get a bye, a free pass into round two. SpinDraw gives the byes to randomly chosen first-round matches.</p>
+<p>A <a href="https://en.wikipedia.org/wiki/Single-elimination_tournament" rel="noopener">single-elimination</a> bracket needs a power of two: 4, 8, 16, 32 or 64 places. When your list is in between, some names get a <a href="https://en.wikipedia.org/wiki/Bye_(sports)" rel="noopener">bye</a>, a free pass into round two. SpinDraw gives the byes to randomly chosen first-round matches.</p>
 <div class="table-scroll"><table class="compare">
   <thead><tr><th>Names</th><th>Bracket size</th><th>Byes</th><th>Rounds</th></tr></thead>
   <tbody>
@@ -374,6 +375,7 @@ export const GAME_GUIDES = [
 <h2>Playing in a room</h2>
 <p>Put the caller on a TV or projector. Guests scan the QR code to get a card on their phone, or you hand out printed cards. Calls can be read aloud in the browser’s voice, so a classroom or party can follow along without anyone reading the numbers.</p>
 <h2>75-ball vs 90-ball bingo</h2>
+<p><a href="https://en.wikipedia.org/wiki/Bingo_(American_version)" rel="noopener">75-ball bingo</a> is the North American game played on a B-I-N-G-O card. <a href="https://en.wikipedia.org/wiki/Bingo_(British_version)" rel="noopener">90-ball bingo</a> is the British game, known in India as tambola.</p>
 <div class="table-scroll"><table class="compare">
   <thead><tr><th></th><th>75-ball</th><th>90-ball</th></tr></thead>
   <tbody>
@@ -392,7 +394,7 @@ export const GAME_GUIDES = [
 <h2>Checking a winner</h2>
 <p>Type the card number a player shouts out. SpinDraw rebuilds that card from the game code, marks every number called so far and says whether it has the pattern, for example “BINGO! #0042: row 2”, or how many numbers it still needs. Confirm the win and it’s logged with the prize and the call it won on. In 90-ball, the prize moves on from one line to two lines to full house automatically.</p>
 <h2>Is the bingo caller fair?</h2>
-<p>Yes. When you lock the game, SpinDraw picks a secret seed and shows a code that commits to the call order before the first number. Cards come from a separate public game code, so knowing a card tells you nothing about the calls. When the game ends, the seed is revealed and the verify link lets anyone rebuild every call in order and check each winning card against the numbers called before it won.</p>
+<p>Yes. When you lock the game, SpinDraw picks a secret seed and shows a code that commits to the call order before the first number, a technique called a <a href="https://en.wikipedia.org/wiki/Commitment_scheme" rel="noopener">commitment scheme</a>. Cards come from a separate public game code, so knowing a card tells you nothing about the calls. When the game ends, the seed is revealed and the verify link lets anyone rebuild every call in order and check each winning card against the numbers called before it won.</p>
 <h2>Ideas for virtual bingo</h2>
 <ul>
   <li><strong>Team building:</strong> a quick 75-ball line game to open a meeting, or blackout for a longer social.</li>

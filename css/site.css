@@ -207,3 +207,6 @@ footer.site a.kofi-btn, footer.site a.kofi-btn:hover { color: #fff; padding: 8px
 .bingo-band-shot img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
 @media (max-width: 860px) { .bingo-band { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 .nav-new { display: inline-block; margin-left: 2px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font: 700 .62rem var(--mono); text-transform: uppercase; letter-spacing: .05em; vertical-align: 2px; }
+/* Blog posts: a short "Related guides" line under Keep reading. */
+.related-links { margin: 18px 0 0; font-size: .95rem; line-height: 1.7; }
+.related-links span { color: var(--muted); margin-right: 4px; }
