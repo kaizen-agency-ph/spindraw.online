@@ -24,6 +24,7 @@
 - [Wheel of Names alternative](https://spindraw.online/wheel-of-names-alternative/): A Wheel of Names alternative for raffles people trust: verifiable draws, paste names or comments, several prizes, claim timers and a stream overlay. Free.
 
 ## Blog
+- [How to pick a random winner in Excel or Google Sheets](https://spindraw.online/blog/pick-a-random-winner-in-excel-google-sheets/): Copy-paste formulas to pick a random winner in Excel or Google Sheets, draw several winners with no repeats, and stop the winner changing on recalculation.
 - [Are name picker games fair? Marble races, battles and wheels explained](https://spindraw.online/blog/are-name-picker-games-fair/): Marble races and battle royale name pickers are fun, but many don’t give every entry the same odds. How to tell, and how to run a fair game draw.
 - [New Year raffle ideas for your year-end party and lucky draw](https://spindraw.online/blog/new-year-raffle-ideas/): New Year raffle and lucky draw ideas for year-end parties: prize ideas, fun draw formats, a midnight grand prize, and how to keep the draw fair.
 - [Office Christmas raffle ideas people actually look forward to](https://spindraw.online/blog/office-christmas-raffle-ideas/): Office Christmas raffle ideas that work: prize ideas at every budget, five ways to run the draw, and how to keep it fair for remote and hybrid teams.

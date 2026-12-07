@@ -6,6 +6,104 @@ export const AUTHOR = { name: 'Vincent Carl Benlot', url: '/about/' };
 
 export const POSTS = [
   {
+    slug: 'pick-a-random-winner-in-excel-google-sheets',
+    title: 'How to Pick a Random Winner in Excel or Google Sheets',
+    description: 'Copy-paste formulas to pick a random winner in Excel or Google Sheets, draw several winners with no repeats, and stop the winner changing on recalculation.',
+    h1: 'How to pick a random winner in Excel or Google Sheets',
+    date: '2026-12-07',
+    updated: '2026-12-07',
+    cover: '/media/blog/covers/pick-a-random-winner-in-excel-google-sheets.jpg',
+    coverAlt: 'A flat illustration of a spreadsheet with one row highlighted in yellow and an arrow leading from it to a colourful prize wheel and a wrapped gift',
+    shot: '/media/blog/pick-a-random-winner-in-excel-google-sheets.jpg',
+    shotAlt: 'SpinDraw after importing a CSV of ten names with a Tickets column: the wheel shows every name, the entry list shows Maria Santos x3 and Chris Tan x4, and the count reads 10 people, 17 entries',
+    shotCaption: 'A spreadsheet exported as CSV and imported into SpinDraw. The Tickets column became extra entries: 10 people, 17 entries.',
+    answer: 'To pick one random winner, put one name per row in column A and use =INDEX(A2:A101, RANDBETWEEN(1, COUNTA(A2:A101))). The formula works the same in Excel and Google Sheets. For several winners with no repeats, shuffle the list with RANDARRAY and keep the top rows. Then copy the result and paste it as values straight away, because these formulas pick again every time the sheet recalculates.',
+    body: `
+<h2>Set up your list first</h2>
+<p>Every formula below assumes the same simple layout, so it’s worth two minutes of tidying:</p>
+<ul>
+  <li>Put a header such as <em>Name</em> in cell A1 and one entry per row from A2 down.</li>
+  <li>Leave no blank rows inside the list, because the formulas count filled cells to know where the list ends.</li>
+  <li>Remove duplicates if each person should get one chance. If someone earned extra chances, give them one row per entry.</li>
+</ul>
+<p>The examples use A2:A101, a list of 100 names. Change the range to fit your list.</p>
+
+<h2>Pick one random winner (Excel and Google Sheets)</h2>
+<pre><code>=INDEX(A2:A101, RANDBETWEEN(1, COUNTA(A2:A101)))</code></pre>
+<p><code>COUNTA</code> counts the names, <code>RANDBETWEEN</code> picks a whole number from 1 to that count, and <code>INDEX</code> returns the name in that position. Both apps document the function the same way: Excel’s <a href="https://support.microsoft.com/en-us/excel/functions/randbetween-function" rel="noopener">RANDBETWEEN(bottom, top)</a> and Google Sheets’ <a href="https://support.google.com/docs/answer/3093507?hl=en" rel="noopener">RANDBETWEEN(low, high)</a> both return a whole number between the two values, including both ends.</p>
+
+<h2>Pick several winners with no repeats</h2>
+<p>Calling <code>RANDBETWEEN</code> three times can pick the same person twice. The reliable way is to shuffle the whole list into a random order and take the top rows. Here the range must match your list exactly, for example A2:A51 for 50 names: empty rows inside the range get shuffled too and can come out as a blank “winner”. To pick 3 winners from 100 names:</p>
+<div class="table-scroll"><table class="compare">
+  <thead><tr><th>App</th><th>Formula for 3 winners</th></tr></thead>
+  <tbody>
+    <tr><td>Excel for Microsoft 365, Excel for the web, Excel 2024</td><td><code>=TAKE(SORTBY(A2:A101, RANDARRAY(ROWS(A2:A101))), 3)</code></td></tr>
+    <tr><td>Google Sheets</td><td><code>=ARRAY_CONSTRAIN(SORT(A2:A101, RANDARRAY(ROWS(A2:A101), 1), TRUE), 3, 1)</code></td></tr>
+  </tbody>
+</table></div>
+<p>In Excel, <a href="https://support.microsoft.com/en-us/excel/functions/randarray-function" rel="noopener">RANDARRAY</a> gives every row a random number, <a href="https://support.microsoft.com/en-us/excel/functions/sortby-function" rel="noopener">SORTBY</a> sorts the names by those numbers, and <a href="https://support.microsoft.com/en-us/excel/functions/take-function" rel="noopener">TAKE</a> keeps the first 3. Google Sheets does the same with <a href="https://support.google.com/docs/answer/9211904?hl=en" rel="noopener">RANDARRAY</a>, <a href="https://support.google.com/docs/answer/3093150?hl=en" rel="noopener">SORT</a> (which accepts a separate column to sort by) and <a href="https://support.google.com/docs/answer/3267036?hl=en" rel="noopener">ARRAY_CONSTRAIN</a>. Change the 3 to the number of winners you need, and the ranges to fit your list. Leave out the final step and you have the whole list in a random order, handy for a running order or a draft order.</p>
+<h3>Older versions of Excel</h3>
+<p><code>TAKE</code> is only in Excel for Microsoft 365, Excel for the web and Excel 2024. In older versions, use a helper column instead:</p>
+<ol>
+  <li>In B2, type <code>=RAND()</code> and fill it down to the last name.</li>
+  <li>Copy column B and paste it back as values, so the numbers stop changing.</li>
+  <li>Sort both columns by column B. The names at the top are your winners, in order.</li>
+</ol>
+
+<h2>Stop the winner from changing</h2>
+<p>This is where most spreadsheet draws go wrong. Random functions don’t pick once and stay put. In Excel, <code>RANDBETWEEN</code> returns a new number <a href="https://support.microsoft.com/en-us/excel/functions/randbetween-function" rel="noopener">every time the worksheet is calculated</a>. Google calls <code>RAND</code> and <code>RANDBETWEEN</code> volatile functions in its <a href="https://support.google.com/docs/answer/58515?hl=en" rel="noopener">calculation settings help</a>, because their values change all the time. Type in any other cell and your winner can quietly change.</p>
+<p>Lock the result as soon as it appears:</p>
+<ul>
+  <li><strong>Excel:</strong> copy the winner’s cell, then use Paste Special → Values. Or, as <a href="https://support.microsoft.com/en-us/excel/functions/rand-function" rel="noopener">Microsoft’s RAND page</a> suggests, click into the formula and press F9 to turn it into a fixed value.</li>
+  <li><strong>Google Sheets:</strong> copy the cell, then use Paste special → Values only.</li>
+</ul>
+
+<h2>Giving some people more entries</h2>
+<p>A spreadsheet only knows rows, so a person with three entries needs three rows. That works for a single winner. With several winners, the shuffle formulas can pick the same person more than once, so pick a few extra names and skip anyone already chosen. If your list has a column with the number of tickets each person bought, you’ll have to expand it into rows by hand first.</p>
+
+<h2>The catch: nobody can check a spreadsheet draw</h2>
+<p>For choosing who brings snacks, a formula is perfect. For a prize, there’s a problem: the sheet can be recalculated as often as you like, and nobody watching can tell whether the first result was the one you kept. Even when you’re completely honest, a screenshot of a winner proves nothing.</p>
+<p>A fair draw people can trust needs two things a spreadsheet doesn’t have: the list locked before anyone picks, and a record anyone can re-check afterwards. We explain why that matters in <a href="/blog/how-to-pick-a-random-winner-for-a-giveaway/">how to pick a random winner for a giveaway</a>, and how games stay fair in <a href="/blog/are-name-picker-games-fair/">are name picker games fair?</a></p>
+
+<h2>Use your spreadsheet with SpinDraw instead</h2>
+<p>You don’t have to retype anything. SpinDraw reads your spreadsheet directly:</p>
+<ol>
+  <li>In Google Sheets, use File → Download → Comma-separated values (.csv). In Excel, use File → Save As and choose CSV. Or, for Google Sheets, skip the download: set sharing to <em>Anyone with the link</em> and paste the link instead.</li>
+  <li>Open the <a href="/random-name-picker/">random name picker wheel</a>, and in the Entries tab click <strong>Import CSV</strong>, or paste the Google Sheet link and click <strong>Fetch</strong>.</li>
+  <li>SpinDraw finds the right columns by their headers. A column called Name, User, Player or Participant becomes the names. A column called Tickets, Entries or Quantity becomes extra entries automatically, so you don’t expand rows by hand. Other columns, such as email addresses, are ignored, and Google Forms exports work as they are.</li>
+  <li>Click <strong>Lock entries</strong>. A code appears that commits to the list before the draw.</li>
+  <li>Spin, then share the verify link so anyone can re-run the draw and get the same winner.</li>
+</ol>
+<p>For long lists or many prizes, the <a href="/slot-machine-name-picker/">slot machine</a> handles thousands of names and up to 50 winners, one pull each. If you shuffled your sheet to get an order, the <a href="/ball-race-name-picker/">marble race</a> ranks up to 50 finishers, which makes it a fun way to set a running order or draft order. Planning an office draw? Our <a href="/office-raffle/">office raffle guide</a> covers the rest.</p>
+
+<h2>Spreadsheet or SpinDraw?</h2>
+<div class="table-scroll"><table class="compare">
+  <thead><tr><th></th><th>Spreadsheet formula</th><th>SpinDraw</th></tr></thead>
+  <tbody>
+    <tr><td>Best for</td><td>Quick private picks</td><td>Prizes, giveaways and draws people watch</td></tr>
+    <tr><td>Several winners, no repeats</td><td>Yes, with a shuffle formula</td><td>Yes, winners leave the list after each draw</td></tr>
+    <tr><td>Extra entries</td><td>One row per entry</td><td>A Tickets column or “Name x3”</td></tr>
+    <tr><td>Result can change by accident</td><td>Yes, until you paste it as values</td><td>No, each draw is recorded</td></tr>
+    <tr><td>Proof for the audience</td><td>None</td><td>Code shown before the draw, verify link after</td></tr>
+    <tr><td>Something to watch</td><td>A cell changes</td><td>A wheel, races, a slot machine and more</td></tr>
+  </tbody>
+</table></div>`,
+    faq: [
+      ['What is the Excel formula to pick a random name from a list?', 'With names in A2:A101, use =INDEX(A2:A101, RANDBETWEEN(1, COUNTA(A2:A101))). It picks a random position between 1 and the number of names and returns the name there. The same formula works in Google Sheets.'],
+      ['How do I pick multiple random winners in Excel without duplicates?', 'Shuffle the list and take the top rows. With 100 names in A2:A101, in Excel for Microsoft 365, Excel for the web or Excel 2024, =TAKE(SORTBY(A2:A101, RANDARRAY(ROWS(A2:A101))), 3) returns 3 different winners. Make the range match your list exactly, or empty rows can be picked. In older Excel, add =RAND() in a helper column, paste it as values, sort by it and take the top names.'],
+      ['How do I pick a random name in Google Sheets?', 'Use =INDEX(A2:A101, RANDBETWEEN(1, COUNTA(A2:A101))) for one name, or =ARRAY_CONSTRAIN(SORT(A2:A101, RANDARRAY(ROWS(A2:A101), 1), TRUE), 3, 1) for 3 names with no repeats. For the second formula, make the range match your list exactly so empty rows can’t be picked.'],
+      ['Why does my random winner keep changing in Excel or Google Sheets?', 'RAND, RANDBETWEEN and RANDARRAY recalculate whenever the sheet does, for example when you edit another cell. Copy the result and paste it as values as soon as it appears to keep it.'],
+      ['Can I give someone more entries in a spreadsheet draw?', 'Yes, by giving them one row per entry. For several winners that can pick the same person twice, so skip repeats. In SpinDraw, a Tickets column in your CSV or Google Sheet becomes extra entries automatically.'],
+      ['Is a spreadsheet draw fair enough for a giveaway?', 'The formulas are random enough, but nobody can check the result, because the sheet can be recalculated until a preferred name comes up. For prizes, use a draw that locks the list first and gives everyone a link to check the result.'],
+    ],
+    cta: {
+      heading: 'Turn your spreadsheet into a fair draw',
+      text: 'Import a CSV or Google Sheet, lock the list and share a link anyone can check. Free, no sign-up.',
+      primary: { label: 'Import your list into the wheel', href: '/random-name-picker/' },
+      secondary: { label: 'Draw up to 50 winners', href: '/slot-machine-name-picker/' },
+    },
+  },
+  {
     slug: 'are-name-picker-games-fair',
     title: 'Are Name Picker Games Fair? Marble Races, Battles and Wheels',
     description: 'Marble races and battle royale name pickers are fun, but many don’t give every entry the same odds. How to tell, and how to run a fair game draw.',

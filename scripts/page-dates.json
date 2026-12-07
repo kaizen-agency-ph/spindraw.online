@@ -1,15 +1,19 @@
 {
   "/": {
-    "key": "9c49eadeaf18de95",
-    "date": "2026-11-25"
+    "key": "9299d41b0ba8adb7",
+    "date": "2026-12-07"
   },
   "/app.html": {
     "key": "43b35e6cad6aa5e9",
     "date": "2026-11-22"
   },
   "/blog/": {
-    "key": "b0efe8623d0361dd",
-    "date": "2026-11-22"
+    "key": "3dae7d53530fa5c0",
+    "date": "2026-12-07"
+  },
+  "/blog/pick-a-random-winner-in-excel-google-sheets/": {
+    "key": "0f2903704aa5d710",
+    "date": "2026-12-07"
   },
   "/blog/are-name-picker-games-fair/": {
     "key": "d0ae13e9dab5d3bf",
@@ -28,7 +32,7 @@
     "date": "2026-12-07"
   },
   "/blog/how-to-pick-a-random-winner-for-a-giveaway/": {
-    "key": "ac2f9bb359fd9b11",
+    "key": "120811a282da0b86",
     "date": "2026-12-07"
   },
   "/blog/fun-ways-to-pick-a-winner/": {
@@ -40,7 +44,7 @@
     "date": "2026-12-07"
   },
   "/random-name-picker/": {
-    "key": "f3a226da7a3dd6ee",
+    "key": "f268d4ae70ea63d1",
     "date": "2026-12-07"
   },
   "/ball-race-name-picker/": {
@@ -56,7 +60,7 @@
     "date": "2026-12-07"
   },
   "/slot-machine-name-picker/": {
-    "key": "92d9dc8d80afe9ac",
+    "key": "3a6a8701bd50253d",
     "date": "2026-12-07"
   },
   "/random-bracket-generator/": {
@@ -68,7 +72,7 @@
     "date": "2026-12-07"
   },
   "/office-raffle/": {
-    "key": "9e5eba387e8949da",
+    "key": "a93d9d7563d3add4",
     "date": "2026-12-07"
   },
   "/secret-santa-name-picker/": {

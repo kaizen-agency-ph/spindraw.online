@@ -6,7 +6,14 @@
     <atom:link href="https://spindraw.online/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Raffle ideas, giveaway tips and guides to fair draws.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 22 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How to pick a random winner in Excel or Google Sheets</title>
+      <link>https://spindraw.online/blog/pick-a-random-winner-in-excel-google-sheets/</link>
+      <guid isPermaLink="true">https://spindraw.online/blog/pick-a-random-winner-in-excel-google-sheets/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Copy-paste formulas to pick a random winner in Excel or Google Sheets, draw several winners with no repeats, and stop the winner changing on recalculation.</description>
+    </item>
     <item>
       <title>Are name picker games fair? Marble races, battles and wheels explained</title>
       <link>https://spindraw.online/blog/are-name-picker-games-fair/</link>

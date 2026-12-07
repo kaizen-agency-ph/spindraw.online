@@ -210,3 +210,6 @@ footer.site a.kofi-btn, footer.site a.kofi-btn:hover { color: #fff; padding: 8px
 /* Blog posts: a short "Related guides" line under Keep reading. */
 .related-links { margin: 18px 0 0; font-size: .95rem; line-height: 1.7; }
 .related-links span { color: var(--muted); margin-right: 4px; }
+/* Blog: copyable formula blocks. */
+.prose pre { margin: 14px 0 18px; padding: 14px 16px; overflow-x: auto; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; }
+.prose pre code { font: 500 .92rem/1.5 var(--mono); color: var(--text); white-space: pre; }
