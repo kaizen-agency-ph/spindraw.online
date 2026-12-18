@@ -11,6 +11,7 @@ import { HorseSim, preRunHorse } from '../js/games/horse-sim.js';
 import { BracketSim, preRunBracket, BRACKET_WINNERS } from '../js/games/bracket-sim.js';
 import { matchReport } from '../js/games/match-report.js';
 import * as BINGO from '../js/bingo/core.js';
+import { spinReason } from '../js/spin-state.js';
 import { SEASONS, SEASON_IDS, SPRITE_PAL, SEASON_FIGHTER_GRIDS, SEASON_HORSE_GRIDS, seasonOf, withSeason } from '../js/games/seasons.js';
 import { SONGS, CHORDS, songBars } from '../js/games/music.js';
 import { ALL_GRIDS, HORSE_GRIDS } from '../js/games/sprites.js';
@@ -402,6 +403,32 @@ await test('bracket: the match report rebuilds the drawn winners in order', () =
   const r = matchReport({ mode: 'bracket', length: 'quick', count: 3, seed: 'rep', pool, winnerIdxs: [4, 9, 2] });
   assert.deepEqual(r.standings, ['P4', 'P9', 'P2']);
   assert.equal(r.rounds.flat().length, r.rounds.length);
+});
+
+await test('start button: every state that switches it off gives a reason', () => {
+  const on = { spinning: false, pendingName: '', revealed: false, entries: 8, left: 8, tooMany: false, label: 'Ball Race', max: 100 };
+  assert.equal(spinReason(on), '');
+  for (const off of [{ spinning: true }, { pendingName: 'Ana' }, { revealed: true }, { entries: 0, left: 0 }, { left: 0 }, { tooMany: true }]) assert.ok(spinReason({ ...on, ...off }).length > 10, JSON.stringify(off));
+  assert.match(spinReason({ ...on, pendingName: 'Ana' }), /Ana/);
+  // The button's own rule must not gain a condition the reason doesn't cover.
+  assert.match(readFileSync('js/app.js', 'utf8'), /\$\('#spinBtn'\)\.disabled = spinning \|\| !!p \|\| S\.revealed \|\| !pl\.length \|\| tooMany\(\);/);
+});
+
+await test('seasonal banner: right season on each date, closing one keeps the other, none on the overlay', () => {
+  const html = readFileSync('index.html', 'utf8'), js = html.match(/<!--banner-head--><script>([\s\S]*?)<\/script>/)[1];
+  const show = (iso, closed = '') => {
+    const dataset = {}, [y, m, d] = iso.split('-').map(Number);
+    const FakeDate = function () { return { getFullYear: () => y, getMonth: () => m - 1, getDate: () => d }; };
+    new Function('Date', 'localStorage', 'document', js)(FakeDate, { getItem: () => closed }, { documentElement: { dataset } });
+    return dataset.banner;
+  };
+  assert.equal(show('2026-11-30'), undefined);
+  assert.equal(show('2026-12-19'), 'xmas-2026'); assert.equal(show('2026-12-26'), 'xmas-2026');
+  assert.equal(show('2026-12-27'), 'newyear-2027'); assert.equal(show('2027-01-02'), 'newyear-2027');
+  assert.equal(show('2027-01-03'), undefined); assert.equal(show('2027-12-20'), undefined);
+  assert.equal(show('2026-12-19', 'bingo-2026-11,xmas-2026'), undefined);
+  assert.equal(show('2026-12-28', 'bingo-2026-11,xmas-2026'), 'newyear-2027');
+  assert.ok(!readFileSync('overlay.html', 'utf8').includes('site-banner'));
 });
 
 await test('bingo: call order is a deterministic permutation, and the salt and code change it', async () => {

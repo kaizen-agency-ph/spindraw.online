@@ -1,5 +1,5 @@
 // Homepage hero: the real wheel and game views running on sample names. Nothing here is a real draw.
-import { Wheel } from '/js/wheel.js';
+import { Wheel, DEFAULT_THEME } from '/js/wheel.js';
 
 const NAMES = ['Maria Santos', 'Juan Dela Cruz', 'Alex Reyes', 'Priya Patel', 'Sam Lee', 'Chris Tan', 'Jordan Kim', 'Aisha Bello', 'Leo Cruz', 'Bea Ramos', 'Noah Garcia', 'Mika Lim'];
 const pool = NAMES.map(name => ({ name, weight: 1 }));
@@ -17,6 +17,10 @@ const tabs = [...product.querySelectorAll('[data-demo]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let mode = 'race', auto = true, onScreen = true, run = 0, game = null, wheel = null, wheelBusy = Promise.resolve();
+
+// The demo dresses up for the holidays, on the visitor's own calendar.
+const today = new Date(), md = (today.getMonth() + 1) * 100 + today.getDate();
+const season = md >= 1201 && md <= 1226 ? 'christmas' : md >= 1227 || md <= 102 ? 'newyear' : '';
 
 const pickWinner = () => Math.floor(Math.random() * NAMES.length);
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -59,7 +63,7 @@ async function playWheel(id) {
 async function playGame(id) {
   const { createGame } = await import('/js/games/index.js');
   if (id !== run) return null;
-  game = createGame(mode, gameCanvas);
+  game = createGame(mode, gameCanvas, season ? { ...DEFAULT_THEME, season } : undefined);
   game.setEntries(pool);
   still.hidden = true;
   const i = pickWinner(), current = game;

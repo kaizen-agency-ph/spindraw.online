@@ -54,7 +54,7 @@ const GUIDES = [
     title: 'Office Raffle Wheel for Parties & Team Draws | SpinDraw',
     description: 'Run your holiday party raffle, door prizes or team giveaway on the big screen or in a video call. Free, no sign-up, with proof the draw was fair.',
     h1: 'An office raffle wheel for parties and team draws',
-    lede: 'Run the year-end party raffle, door prizes or a team giveaway on the big screen or in a video call, and give everyone proof the winners were picked fairly.',
+    lede: 'Run the year-end party raffle, lucky draw, door prizes or a team giveaway on the big screen or in a video call, and give everyone proof the winners were picked fairly.',
     body: `
 <h2>How to run an office raffle</h2>
 <ol>
@@ -67,12 +67,14 @@ const GUIDES = [
 </ol>
 <h2>Ideas for workplace draws</h2>
 <ul>
-  <li>Holiday party, year-end party or end-of-year function prizes</li>
+  <li>Holiday party, year-end party or end-of-year function prizes, where the raffle is often called a lucky draw</li>
   <li>Door prizes at company events, conferences and town halls</li>
   <li>Rewards for a wellness challenge, a sales contest or survey responses</li>
   <li>Picking who presents, hosts the next meeting or takes the next on-call shift</li>
   <li>Choosing which charity gets the team’s donation</li>
 </ul>
+<h2>For the Christmas or New Year party</h2>
+<p>Seasonal themes dress up the draw without changing anyone’s odds. Put every name in a Santa hat for a <a href="/horse-race-name-picker/?theme=christmas">reindeer race</a>, spin a <a href="/random-name-picker/?theme=christmas">Christmas wheel</a>, or close the year with a <a href="/horse-race-name-picker/?theme=newyear">New Year race</a>. For a long list of lucky draw winners, the <a href="/slot-machine-name-picker/?theme=christmas">slot machine</a> takes thousands of names and pulls up to 50 winners.</p>
 <h2>Remote and hybrid teams</h2>
 <p>Everyone sees the same wheel when you share your screen, wherever they are. Turn on the <strong>claim timer</strong> so a winner who has stepped away gets a minute to reply, and press R to redraw if they don’t. People in other time zones who missed it can open the verify link later and check the result themselves.</p>
 <h2>Make it look like your company</h2>
@@ -88,6 +90,7 @@ const GUIDES = [
   },
   {
     slug: 'secret-santa-name-picker',
+    cta: [['/random-name-picker/?theme=christmas', 'Draw names on the Christmas wheel']],
     nav: 'Secret Santa & gift exchange',
     title: 'Secret Santa & Gift Exchange Name Picker | SpinDraw',
     description: 'Draw names for Secret Santa, Kris Kringle, Wichteln or Amigo Secreto. A random gift chain where nobody gets themselves. Free and fair, no sign-up.',
@@ -113,9 +116,18 @@ const GUIDES = [
   <li><strong>Kris Kringle:</strong> Ireland and Australia</li>
   <li><strong>Wichteln:</strong> Germany and Austria</li>
   <li><strong>Amigo Secreto / Amigo Invisible:</strong> Brazil, Portugal, Spain and Latin America</li>
-  <li><strong>Monito-Monita:</strong> the Philippines</li>
+  <li><strong>Monito-Monita, Kris Kringle or “exchange gift”:</strong> the Philippines</li>
 </ul>
 <p>Whatever you call it, the method above works the same way.</p>
+<h2>Running a Monito-Monita with themes</h2>
+<p>Many Filipino offices, schools and families stretch Monito-Monita over a few weeks, with a small themed gift each round and a bigger exchange gift at the Christmas party. The gift chain works well for this: draw it once, and everyone keeps the same monito or monita until the reveal. Easy themes for the small rounds:</p>
+<ul>
+  <li>Something soft, something long, or something red</li>
+  <li>Something sweet, or something you can share with the team</li>
+  <li>Something useful at your desk</li>
+  <li>Something handmade</li>
+</ul>
+<p>Agree on a price limit for the small gifts and a separate one for the final exchange gift, so nobody overspends. If the party also has a raffle, you can <a href="/horse-race-name-picker/?theme=christmas">let the reindeer race for the prizes</a>.</p>
 <h2>What SpinDraw doesn’t do</h2>
 <p>There are no exclusion rules, such as keeping partners apart, and no automatic private emails to each person. If you need those, use a dedicated Secret Santa app. For a quick, fair draw that anyone can check, the gift chain is the simplest option.</p>`,
     faq: [
@@ -680,6 +692,11 @@ const PATCHES = [
   {
     id: 'wheel', name: 'Wheel', icon: 'wheel', guide: '/random-name-picker/',
     log: [
+      { v: '1.5', date: '2026-12-19', title: 'Share the winner', notes: [
+        ['new', 'Save or share a winner image after every draw, in every game, with the last frame of the game on it and Christmas or New Year colours when a theme is on.'],
+        ['improved', 'The start button is always on screen, on phones and laptops, and it says why whenever it’s switched off.'],
+        ['new', 'Finish a raffle and copy its verify link in one press, right under the winner.'],
+      ] },
       { v: '1.4', date: '2026-11-05', title: 'Seasonal themes', notes: [
         ['new', 'Halloween, Christmas, New Year, Valentine’s, Easter and Summer colours for the wheel. Switch them on or off without losing your own colours.'],
       ] },
@@ -953,9 +970,15 @@ const stampCss = html => html.replace(/(href=")(\/?)css\/(style|site|bingo)\.css
 // Site-wide announcement banner. Dismissing it once (on any page) hides it everywhere, because
 // every page reads the same localStorage key before it paints. Change BANNER_ID for a new one.
 // Never on the stream overlay, and not on the bingo pages it points to.
-const BANNER_ID = 'bingo-2026-11';
-const BANNER_HEAD = `<!--banner-head--><script>try{if(localStorage.getItem('spindraw:banner')==='${BANNER_ID}')document.documentElement.classList.add('no-banner')}catch(e){}</script><!--/banner-head-->`;
-const BANNER_BODY = `<!--banner--><div class="site-banner" role="region" aria-label="Announcement"><a class="site-banner-link" href="/online-bingo/"><span class="site-banner-tag">New</span> Online Bingo: a free bingo caller with phone and printable cards. <b>Play now →</b></a><button class="site-banner-x" type="button" aria-label="Dismiss announcement" onclick="try{localStorage.setItem('spindraw:banner','${BANNER_ID}')}catch(e){}document.documentElement.classList.add('no-banner')">×</button></div><!--/banner-->`;
+// Each season has its own ID, first day and last day (visitor's local date). Outside those dates no
+// banner shows at all. Dismissed IDs pile up in one comma-separated key, so closing the Christmas
+// one keeps it closed everywhere without also hiding New Year.
+const BANNERS = [
+  { id: 'xmas-2026', from: '2026-12-01', to: '2026-12-26', href: '/horse-race-name-picker/?theme=christmas', tag: 'Xmas', text: 'Running a Christmas raffle?', cta: 'Let the reindeer race for it →' },
+  { id: 'newyear-2027', from: '2026-12-27', to: '2027-01-02', href: '/horse-race-name-picker/?theme=newyear', tag: '2027', text: 'New Year draw coming up?', cta: 'Race for it with fireworks →' },
+];
+const BANNER_HEAD = `<!--banner-head--><script>try{var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),x=(localStorage.getItem('spindraw:banner')||'').split(',');${JSON.stringify(BANNERS.map(b => [b.id, b.from, b.to]))}.forEach(function(b){if(t>=b[1]&&t<=b[2]&&x.indexOf(b[0])<0)document.documentElement.dataset.banner=b[0]})}catch(e){}</script><!--/banner-head-->`;
+const BANNER_BODY = `<!--banner--><div class="site-banner" role="region" aria-label="Announcement">${BANNERS.map(b => `<a class="site-banner-link b-${b.id}" href="${b.href}"><span class="site-banner-tag">${b.tag}</span> ${b.text} <b>${b.cta}</b></a>`).join('')}<button class="site-banner-x" type="button" aria-label="Dismiss announcement" onclick="var h=document.documentElement;try{localStorage.setItem('spindraw:banner',(localStorage.getItem('spindraw:banner')||'')+','+h.dataset.banner)}catch(e){}delete h.dataset.banner">×</button></div><!--/banner-->`;
 const NO_BANNER = /(^|\/)(overlay\.html|online-bingo\/|bingo(-card|-print)?\.html)/;
 function withBanner(html, rel) {
   html = html.replace(/<!--banner-head-->[\s\S]*?<!--\/banner-head-->/, '').replace(/<!--banner-->[\s\S]*?<!--\/banner-->\n?/, '');
@@ -1011,7 +1034,7 @@ for (const g of GUIDES.filter(x => !x.play)) {
       <h1>${esc(g.h1)}</h1>
       <p>${esc(g.lede)}</p>
       ${g.updated ? `<p class="small">Last checked <time datetime="${g.updated}">${new Date(`${g.updated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>` : ''}
-      <div class="cta"><a class="btn primary big" href="/random-name-picker/">Open the raffle wheel</a><a class="btn big" href="/#how">How SpinDraw works</a></div>
+      <div class="cta">${(g.cta ?? [['/random-name-picker/', 'Open the raffle wheel']]).map(([href, label], k) => `<a class="btn${k ? '' : ' primary'} big" href="${href}">${esc(label)}</a>`).join('')}<a class="btn big" href="/#how">How SpinDraw works</a></div>
     </section>
     <article class="prose">${g.body}
       <h2>Questions</h2>
@@ -1040,7 +1063,7 @@ const aboutLd = {
   mainEntity: {
     '@type': 'Person',
     name: 'Vincent Carl Benlot',
-    alternateName: 'Vince Benlot',
+    alternateName: 'Vincent Benlot',
     url: 'https://vincentbenlot.site',
     jobTitle: 'Marketer and web builder',
     image: `${SITE}/media/vince-pixel.webp`,

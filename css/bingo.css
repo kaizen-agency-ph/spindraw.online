@@ -195,3 +195,10 @@
 .stage-pattern i.on { background: #ffd23f; }
 .bingo-stage:fullscreen .stage-pattern, .bingo-stage.presenting .stage-pattern { grid-template-columns: repeat(5, 16px); gap: 3px; }
 .bingo-stage:fullscreen .stage-pattern i, .bingo-stage.presenting .stage-pattern i { width: 16px; height: 16px; }
+
+/* The Call button also sits on the stage, so it's on screen from the start. */
+.stage-call { justify-self: start; }
+.stage-call kbd { font: 500 .72rem var(--mono); padding: 2px 6px; border-radius: 5px; background: rgba(0, 0, 0, .12); margin-left: 6px; }
+.bingo-stage:fullscreen .stage-call, .bingo-stage.presenting .stage-call { display: none; }
+@media (max-width: 640px) { .stage-call { justify-self: center; } .ball-wrap { width: 132px; } .ball-num { font-size: 2.5rem; } }
+@media (hover: none) { .stage-call kbd { display: none; } }

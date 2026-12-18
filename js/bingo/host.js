@@ -163,6 +163,8 @@ function render() {
   const out = S.finished || S.n >= T.balls;
   $('#callBtn').disabled = out;
   $('#callBtn').firstChild.textContent = S.n ? 'Call next ' : 'Call first number ';
+  $('#stageCall').disabled = out;
+  $('#stageCall').firstChild.textContent = S.n ? 'Call next ' : 'Call first number ';
   $('#auto').checked = prefs.auto && !out;
   $('#autoSec').value = String(prefs.autoSec);
   $('#voice').checked = prefs.voice;
@@ -204,6 +206,7 @@ async function call() {
     if (!order || S.n === 0) order = await B.callOrder(S.seed, S.type, S.code, S.salt);
     if (S.n >= order.length) return stopAuto();
     S.n++;
+    if (S.n === 1) try { window.gtag?.('event', 'bingo_start', { type: S.type }); } catch {}
     save();
     const n = order[S.n - 1];
     render();
@@ -373,7 +376,7 @@ $('#printBtn').addEventListener('click', () => {
 $('#newGame').addEventListener('click', newGame);
 $('#lockBtn').addEventListener('click', () => { sound.unlock(); lock(); });
 $('#salt').addEventListener('input', e => { S.salt = e.target.value.trim().slice(0, 40); save(); });
-$('#callBtn').addEventListener('click', () => { call(); $('#callBtn').blur(); });
+['#callBtn', '#stageCall'].forEach(id => $(id).addEventListener('click', () => { call(); $(id).blur(); }));
 $('#auto').addEventListener('change', e => { sound.unlock(); if (e.target.checked) { call(); startAuto(); } else stopAuto(); });
 $('#autoSec').addEventListener('change', e => { prefs.autoSec = +e.target.value; save(); if (timer) startAuto(); });
 $('#voice').addEventListener('change', e => { prefs.voice = e.target.checked; save(); if (!prefs.voice) try { speechSynthesis.cancel(); } catch {} });

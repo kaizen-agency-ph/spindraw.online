@@ -232,7 +232,7 @@ input[type="range"] { padding: 0; accent-color: var(--accent); }
 }
 
 /* Ko-fi tip button: same link and colour as Ko-fi's widget, without its document.write script. */
-.kofi-btn { display: inline-flex; align-items: center; gap: 8px; background: #72a4f2; color: #fff; font: 600 .9rem var(--font); padding: 8px 14px; border-radius: 8px; text-decoration: none; box-shadow: var(--shadow); white-space: nowrap; }
+.kofi-btn { display: inline-flex; align-items: center; gap: 8px; background: #72a4f2; color: #0f1013; font: 600 .9rem var(--font); padding: 8px 14px; border-radius: 8px; text-decoration: none; box-shadow: var(--shadow); white-space: nowrap; }
 .kofi-btn:hover { background: #5b93ec; }
 .kofi-btn img { width: 20px; height: auto; }
 .support-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 10px; justify-items: start; box-shadow: var(--shadow); }
@@ -276,13 +276,10 @@ input[type="range"] { padding: 0; accent-color: var(--accent); }
 .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .fb-actions .btn { font-size: .85rem; padding: 7px 12px; }
 .fb-pill:focus-visible, .fb-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* On phones it becomes a slim tab on the left edge, so it never sits on top of the main buttons. */
+/* On phones it sits at the very end of the page, so it never covers a game, a link or a button. */
 @media (max-width: 600px) {
-  .fb { left: 0; bottom: 34%; flex-direction: column; align-items: flex-start; gap: 4px; }
-  .fb-pill span { display: none; }
-  .fb-pill { width: 34px; height: 40px; padding: 0 0 0 4px; justify-content: center; border-radius: 0 10px 10px 0; border-left: 0; }
-  .fb-close { order: -1; width: 22px; height: 22px; font-size: 13px; margin: 0 0 0 6px; }
-  .fb-card { left: 8px; bottom: 0; }
+  .fb { position: relative; left: 0; bottom: 0; padding: 8px 16px 28px; align-items: center; }
+  .fb-card { left: 16px; bottom: 72px; }
 }
 @media print { .fb { display: none; } }
 
@@ -347,3 +344,48 @@ input[type="range"] { padding: 0; accent-color: var(--accent); }
 .site-banner-x:hover { background: rgba(0, 0, 0, .08); }
 @media (max-width: 640px) { .site-banner { font-size: .8rem; padding: 7px 40px 7px 12px; } }
 .mc-cell.pat { box-shadow: inset 0 0 0 2px var(--coral); }
+
+/* Start button always in reach. The stage is a column so the controls can stick to the bottom of
+   the screen until you scroll to them, and the wheel or game is sized to fit the window height. */
+.stage { display: flex; flex-direction: column; gap: 14px; }
+.stage > * { flex: none; }
+/* Winner first, then sharing, then the buttons, then the options. */
+.stage .controls, .stage .spin-why, .stage .done-note { order: 1; }
+.stage .winners-set, .stage .winners-hint { order: 2; }
+.stage .season-switch { order: 3; align-self: stretch; }
+.stage .proof, .stage .log { order: 4; }
+.stage .controls { position: sticky; bottom: 0; z-index: 5; padding: 10px 0; }
+.stage .controls .btn { box-shadow: 0 0 0 4px var(--bg); }
+.stage.is-playing .controls, .stage.has-winner .controls { position: static; }
+.wheel-box { max-width: min(620px, max(340px, calc(100svh - 430px))); }
+.game-box { max-width: max(560px, calc((100svh - 450px) * 1.6)); margin: 0 auto; }
+@media (max-width: 600px) {
+  .wheel-box, .game-box { max-width: 100%; }
+  .game-intro-lede { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* Claimed and No-show only take up room once there is a winner to mark. */
+  .controls #claimBtn:disabled, .controls #redrawBtn:disabled, .has-winner .controls #spinBtn:disabled { display: none; }
+  .has-winner .controls .btn { flex: 1 1 40%; }
+}
+
+/* Never float over a running game. */
+body:has(.stage.is-playing) .fb { visibility: hidden; }
+.spin-why { margin: 0; text-align: center; font-size: .9rem; color: var(--muted); }
+.spin-why .btn { margin-left: 6px; padding: 4px 11px; font-size: .82rem; }
+.share-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.share-row[hidden], .spin-why[hidden] { display: none; }
+@media (max-width: 520px) { .share-row .btn { flex: 1 1 100%; } }
+
+/* Seasonal banner: one line per season, picked by date in the page head. Nothing shows without it. */
+.site-banner { display: none; }
+html[data-banner] .site-banner { display: flex; }
+.site-banner-link { display: none; }
+html[data-banner="xmas-2026"] .b-xmas-2026, html[data-banner="newyear-2027"] .b-newyear-2027 { display: inline; }
+html[data-banner="xmas-2026"] .site-banner { background: #0f4a30; color: #fff; border-bottom: 5px solid; border-image: repeating-linear-gradient(90deg, #c1121f 0 14px, #f4f1e8 14px 28px) 5; }
+html[data-banner="newyear-2027"] .site-banner { background: #14131f; color: #fff; }
+html[data-banner] .site-banner-tag { background: #ffd23f; color: #1a1500; }
+html[data-banner] .site-banner-link b { color: #ffd23f; }
+html[data-banner] .site-banner-x:hover { background: rgba(255, 255, 255, .15); }
+/* The bingo board runs to the bottom of the screen, so the pill waits at the end of the page. */
+.bingo-page .fb { position: relative; left: 0; bottom: 0; padding: 8px 20px 28px; }
+.share-row { scroll-margin-bottom: 14px; }
+.stage.has-winner .ticker { display: none; }

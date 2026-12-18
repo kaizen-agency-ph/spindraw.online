@@ -1,4 +1,6 @@
 import { Wheel, PALETTES, DEFAULT_THEME } from './wheel.js';
+import { spinReason } from './spin-state.js';
+import { drawWinnerCard } from './winner-card.js';
 import { SEASONS, SEASON_IDS, seasonOf } from './games/seasons.js';
 import { fileToDataURL, loadAll } from './images.js';
 import * as fair from './fair.js';
@@ -213,6 +215,9 @@ async function spin() {
   if (tooMany()) return toast(`${MODES[S.mode].label} fits up to ${modeMax()} people. Use the wheel or the slot machine for bigger lists.`);
   sound.unlock();
   spinning = true;
+  // Bring the wheel or game fully into view: the pinned button can be pressed while it's off screen.
+  const stageBox = S.mode === 'wheel' ? $('.wheel-box') : $('#gameBox'), seen = stageBox.getBoundingClientRect();
+  if (seen.top < $('.topbar').offsetHeight || seen.bottom > innerHeight) stageBox.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   render();
   // Spinning without locking first: show the fresh commitment before the wheel moves.
   if (!wasLocked) {
@@ -262,11 +267,15 @@ async function spin() {
     addLog(`Draw #${k + j + 1} (${d.prize}${S.mode === 'wheel' ? '' : `, ${MODES[S.mode].label}`}): ${nameOf(d.winner)}`);
   });
   S.claimEndsAt = S.claimSeconds > 0 ? Date.now() + S.claimSeconds * 1000 : 0;
+  keepFrame();
+  track('draw_complete', { mode: S.mode, winners: count, theme: S.theme.season });
   spinning = false;
   sound.tada();
   // The games stage their own themed finish on the canvas.
   if (S.mode === 'wheel') confetti();
   update();
+  // Show the winner's name and the share buttons without losing sight of the wheel or game.
+  $('#shareRow').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 // After a claim or no-show: on to the next winner in this run, or, when everyone is dealt
@@ -330,6 +339,7 @@ function newRaffle() {
   if (S.draws.length && !S.revealed && !confirm('This raffle has winners but no verify link yet. Start over anyway?')) return;
   Object.assign(S, { locked: null, salt: '', owedPrizes: [], draws: [], revealed: false, verifyUrl: '', linkMade: 0, claimEndsAt: 0, countdownEndsAt: 0, log: [] });
   addLog('New raffle started');
+  track('new_raffle', { mode: S.mode });
   applyEntries();
 }
 
@@ -361,32 +371,48 @@ function downloadProof() {
   download(`${slug()}-proof.json`, new Blob([JSON.stringify(proofPayload())], { type: 'application/json' }));
 }
 
-function downloadCard() {
-  const d = lastWin();
-  if (!d) return toast('No winner yet');
+// Anonymous usage counts for Google Analytics. Never pass names, prizes or titles here.
+const track = (event, params = {}) => { try { window.gtag?.('event', event, params); } catch {} };
+
+// The last frame of the wheel or game, kept in memory for the winner image.
+let lastFrame = null;
+function keepFrame() {
+  const src = S.mode === 'wheel' ? $('#wheel') : $('#game');
+  if (!src.width) return;
   const c = document.createElement('canvas');
-  c.width = 1200; c.height = 630;
-  const g = c.getContext('2d');
-  g.fillStyle = '#0f1013'; g.fillRect(0, 0, 1200, 630);
-  g.fillStyle = '#ffd23f'; g.fillRect(0, 0, 1200, 14);
-  const fit = (text, max, size, weight = 800) => {
-    do g.font = `${weight} ${size}px 'Geist', system-ui, sans-serif`;
-    while (g.measureText(text).width > max && (size -= 4) > 20);
-  };
-  g.textAlign = 'left';
-  g.fillStyle = '#9a9ca3'; fit(S.title.toUpperCase(), 1040, 30, 600); g.fillText(S.title.toUpperCase(), 80, 110);
-  g.fillStyle = '#ffd23f'; fit('WINNER', 1040, 44); g.fillText('WINNER', 80, 220);
-  g.fillStyle = '#f3f1ea'; fit(nameOf(d.winner), 1040, 120); g.fillText(nameOf(d.winner), 80, 340);
-  g.fillStyle = '#f3f1ea'; fit(d.prize, 1040, 44, 600); g.fillText(d.prize, 80, 420);
-  g.fillStyle = '#9a9ca3';
-  g.font = `400 22px 'Geist Mono', monospace`;
-  g.fillText(`${new Date(d.at).toLocaleString()} · ${S.entries.length} entries`, 80, 520);
-  g.fillText(`commitment ${S.locked.commit.slice(0, 32)}…`, 80, 556);
-  g.fillStyle = '#ffd23f';
-  g.font = `600 22px 'Geist', system-ui, sans-serif`;
-  g.textAlign = 'right';
-  g.fillText('SpinDraw · provably fair', 1120, 556);
-  c.toBlob(b => download(`${slug()}-winner.png`, b));
+  c.width = src.width; c.height = src.height;
+  c.getContext('2d').drawImage(src, 0, 0);
+  lastFrame = { canvas: c, draw: S.draws.length };
+}
+
+// Phones get the share sheet (send it to a chat, or save it); everything else gets a download.
+async function saveCard() {
+  const d = pending() ?? lastWin();
+  if (!d) return toast('No winner yet');
+  await document.fonts?.ready;
+  const c = document.createElement('canvas');
+  drawWinnerCard(c, {
+    title: S.title, winner: nameOf(d.winner), prize: prizes().includes(d.prize) ? d.prize : '',
+    names: S.entries.length, season: S.theme.season, mode: S.mode,
+    frame: lastFrame && lastFrame.draw === S.draws.length ? lastFrame.canvas : null,
+  });
+  const blob = await new Promise(r => c.toBlob(r));
+  const file = new File([blob], `${slug()}-winner.png`, { type: 'image/png' });
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); track('save_image', { method: 'share', mode: S.mode }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  download(file.name, blob);
+  track('save_image', { method: 'download', mode: S.mode });
+  toast('Winner image saved');
+}
+
+async function copyVerifyLink() {
+  if (!S.verifyUrl) await reveal();
+  if (!S.verifyUrl) return;
+  try { await navigator.clipboard.writeText(S.verifyUrl); toast('Verify link copied. Anyone can open it to check the draw.'); }
+  catch { toast('Your verify link is ready. Press the button again to copy it.'); }
+  track('copy_verify_link', { mode: S.mode });
 }
 
 // ---------- overlay ----------
@@ -489,7 +515,16 @@ function render() {
   const pl = pool();
   $('#poolCount').textContent = `${pl.length} ${S.mode === 'wheel' ? 'in wheel' : 'in the draw'}`;
 
+  $('.stage').classList.toggle('is-playing', spinning);
+  $('.stage').classList.toggle('has-winner', !!p && !spinning);
   $('#spinBtn').disabled = spinning || !!p || S.revealed || !pl.length || tooMany();
+  const why = spinReason({ spinning, pendingName: p ? nameOf(p.winner) : '', revealed: S.revealed, entries: S.entries.length, left: pl.length, tooMany: tooMany(), label: MODES[S.mode].label, max: modeMax() });
+  $('#spinWhy').hidden = !why || spinning;
+  $('#spinWhyText').textContent = why;
+  $('#newRaffleQuick').hidden = !drawn;
+  $('#shareRow').hidden = spinning || !lastWin();
+  $('#shareCard').textContent = matchMedia('(pointer: coarse)').matches && navigator.canShare ? 'Share winner image' : 'Save winner image';
+  $('#shareLink').textContent = S.verifyUrl ? 'Copy verify link' : 'Finish & copy verify link';
   const runCount = S.mode === 'wheel' ? 1 : Math.min(S.owedPrizes.length || winnersWanted(), Math.max(pl.length, 1));
   $('#spinBtn').firstChild.textContent = MODES[S.mode].start + (runCount > 1 ? ` · ${runCount} winners` : '');
   $('#winnersSet').hidden = S.mode === 'wheel';
@@ -606,10 +641,13 @@ $('#doneReveal').addEventListener('click', async () => { S.tab = 'draw'; await r
 // Phones: the entry box sits below the wheel, so give first-time users a way to it.
 $('#editEntriesBtn').addEventListener('click', () => { S.tab = 'entries'; save(); render(); $('.side').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 document.addEventListener('themechange', () => wheel.draw());
-$('#copyVerify').addEventListener('click', () => navigator.clipboard.writeText(S.verifyUrl).then(() => toast('Verify link copied')));
+$('#copyVerify').addEventListener('click', copyVerifyLink);
 $('#dlResults').addEventListener('click', downloadResults);
 $('#dlEntries').addEventListener('click', downloadEntries);
-$('#dlCard').addEventListener('click', downloadCard);
+$('#dlCard').addEventListener('click', saveCard);
+$('#shareCard').addEventListener('click', saveCard);
+$('#shareLink').addEventListener('click', copyVerifyLink);
+$('#newRaffleQuick').addEventListener('click', newRaffle);
 $('#dlProof').addEventListener('click', downloadProof);
 
 $('#ovLayout').addEventListener('change', e => { S.ovLayout = e.target.value; save(); render(); });
