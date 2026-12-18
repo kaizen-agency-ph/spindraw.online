@@ -379,9 +379,9 @@ body:has(.stage.is-playing) .fb { visibility: hidden; }
 .site-banner { display: none; }
 html[data-banner] .site-banner { display: flex; }
 .site-banner-link { display: none; }
-html[data-banner="xmas-2026"] .b-xmas-2026, html[data-banner="newyear-2027"] .b-newyear-2027 { display: inline; }
+html[data-banner="xmas-2026"] .b-xmas-2026, html[data-banner="newyear-2027"] .b-newyear-2027, html[data-banner="squares-2027"] .b-squares-2027 { display: inline; }
 html[data-banner="xmas-2026"] .site-banner { background: #0f4a30; color: #fff; border-bottom: 5px solid; border-image: repeating-linear-gradient(90deg, #c1121f 0 14px, #f4f1e8 14px 28px) 5; }
-html[data-banner="newyear-2027"] .site-banner { background: #14131f; color: #fff; }
+html[data-banner="newyear-2027"] .site-banner, html[data-banner="squares-2027"] .site-banner { background: #14131f; color: #fff; }
 html[data-banner] .site-banner-tag { background: #ffd23f; color: #1a1500; }
 html[data-banner] .site-banner-link b { color: #ffd23f; }
 html[data-banner] .site-banner-x:hover { background: rgba(255, 255, 255, .15); }

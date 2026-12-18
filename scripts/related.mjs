@@ -16,6 +16,7 @@ export const RELATED = {
   'slot-machine-name-picker': ['classroom-name-picker', 'office-raffle', 'blog/pick-a-random-winner-in-excel-google-sheets'],
   'random-bracket-generator': ['blog/fun-ways-to-pick-a-winner', 'classroom-name-picker', 'blog/are-name-picker-games-fair'],
   'lucky-draw': ['office-raffle', 'blog/new-year-raffle-ideas', 'blog/pick-a-random-winner-in-excel-google-sheets'],
+  'football-squares': ['office-raffle', 'blog/fun-ways-to-pick-a-winner', 'blog/are-name-picker-games-fair'],
   'online-bingo': ['blog/new-year-raffle-ideas', 'blog/office-christmas-raffle-ideas', 'classroom-name-picker'],
 
   // guides
@@ -37,6 +38,6 @@ export const RELATED = {
   'blog/office-christmas-raffle-ideas': ['blog/secret-santa-rules', 'blog/new-year-raffle-ideas', 'blog/baby-shower-raffle-ideas', 'office-raffle', 'secret-santa-name-picker', 'online-bingo'],
   'blog/secret-santa-rules': ['blog/office-christmas-raffle-ideas', 'blog/new-year-raffle-ideas', 'blog/baby-shower-raffle-ideas', 'secret-santa-name-picker', 'office-raffle'],
   'blog/how-to-pick-a-random-winner-for-a-giveaway': ['blog/are-name-picker-games-fair', 'blog/pick-a-random-winner-in-excel-google-sheets', 'blog/fun-ways-to-pick-a-winner', 'facebook-live-raffle', 'tiktok-live-giveaway-wheel', 'youtube-live-giveaway'],
-  'blog/fun-ways-to-pick-a-winner': ['blog/are-name-picker-games-fair', 'blog/baby-shower-raffle-ideas', 'blog/how-to-pick-a-random-winner-for-a-giveaway', 'ball-race-name-picker', 'battle-royale-name-picker', 'online-bingo'],
+  'blog/fun-ways-to-pick-a-winner': ['blog/are-name-picker-games-fair', 'blog/baby-shower-raffle-ideas', 'blog/how-to-pick-a-random-winner-for-a-giveaway', 'football-squares', 'ball-race-name-picker', 'battle-royale-name-picker', 'online-bingo'],
   'blog/baby-shower-raffle-ideas': ['blog/fun-ways-to-pick-a-winner', 'blog/new-year-raffle-ideas', 'blog/office-christmas-raffle-ideas', 'random-name-picker', 'slot-machine-name-picker', 'online-bingo'],
 };

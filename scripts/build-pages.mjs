@@ -37,6 +37,7 @@ const ICONS = {
   horse: '<path d="M4 21c0-5 1-8 4-10l1-5 3 2 5-3 2 3 3 2-1 3-3-1-2 3 1 6h-3l-1-5-4 1-1 4z"/>',
   race: '<circle cx="8" cy="7" r="3"/><circle cx="16" cy="13" r="3"/><circle cx="9" cy="19" r="2"/><path d="M14 4l6 2M3 14l5 1"/>',
   sword: '<path d="M14.5 3H21v6.5L9 21l-6-6zM6 12l6 6M3 21l3-3"/>',
+  squares: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',
   bingo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M11.2 10.4l1.3-1.1v5.4"/>',
   slot: '<rect x="3" y="5" width="15" height="15" rx="2"/><path d="M8 5v15M13 5v15M18 10h3V4"/><circle cx="21" cy="3" r="1"/>',
   bracket: '<path d="M3 4h5v5H3M3 15h5v5H3M8 6.5h3v11H8M11 12h4M15 9h6v6h-6z"/>',
@@ -551,6 +552,16 @@ const faqHtml = faq => `<div class="faq">${faq.map(([q, a]) => `<details><summar
 // Newest first in each mode. Add an entry here when a mode changes; home and /patch-notes/ follow.
 const PATCHES = [
   {
+    id: 'football-squares', name: 'Football Squares', icon: 'squares', guide: '/football-squares/',
+    log: [
+      { v: '1.0', date: '2026-12-19', title: 'Pick your squares', notes: [
+        ['new', 'A free 10 × 10 football squares grid. Tap squares to claim them, place a list at random, or share all 100 evenly.'],
+        ['new', 'The numbers are drawn only after the names are locked, and the verify link lets anyone draw them again.'],
+        ['new', 'Type each quarter’s score to find the winning square, and print the grid filled in or blank.'],
+      ] },
+    ],
+  },
+  {
     id: 'online-bingo', name: 'Online Bingo', icon: 'bingo', guide: '/online-bingo/',
     log: [
       { v: '1.1', date: '2026-11-24', title: 'Draw your own pattern', notes: [
@@ -964,8 +975,8 @@ const homeLd = [
 
 // Stylesheets get content fingerprints too, so a browser never pairs a new page with an old,
 // cached stylesheet (Safari holds on to them).
-const CSS_VERSIONS = Object.fromEntries(['style', 'site', 'bingo'].map(n => [n, createHash('sha256').update(readFileSync(join(ROOT, `css/${n}.css`))).digest('hex').slice(0, 10)]));
-const stampCss = html => html.replace(/(href=")(\/?)css\/(style|site|bingo)\.css(?:\?v=\w+)?(")/g, (_, a, slash, n, z) => `${a}${slash}css/${n}.css?v=${CSS_VERSIONS[n]}${z}`);
+const CSS_VERSIONS = Object.fromEntries(['style', 'site', 'bingo', 'squares'].map(n => [n, createHash('sha256').update(readFileSync(join(ROOT, `css/${n}.css`))).digest('hex').slice(0, 10)]));
+const stampCss = html => html.replace(/(href=")(\/?)css\/(style|site|bingo|squares)\.css(?:\?v=\w+)?(")/g, (_, a, slash, n, z) => `${a}${slash}css/${n}.css?v=${CSS_VERSIONS[n]}${z}`);
 
 // Site-wide announcement banner. Dismissing it once (on any page) hides it everywhere, because
 // every page reads the same localStorage key before it paints. Change BANNER_ID for a new one.
@@ -976,10 +987,11 @@ const stampCss = html => html.replace(/(href=")(\/?)css\/(style|site|bingo)\.css
 const BANNERS = [
   { id: 'xmas-2026', from: '2026-12-01', to: '2026-12-26', href: '/horse-race-name-picker/?theme=christmas', tag: 'Xmas', text: 'Running a Christmas raffle?', cta: 'Let the reindeer race for it →' },
   { id: 'newyear-2027', from: '2026-12-27', to: '2027-01-02', href: '/horse-race-name-picker/?theme=newyear', tag: '2027', text: 'New Year draw coming up?', cta: 'Race for it with fireworks →' },
+  { id: 'squares-2027', from: '2027-01-11', to: '2027-02-14', href: '/football-squares/', tag: 'New', text: 'Watching the big game together?', cta: 'Make a free football squares grid →' },
 ];
 const BANNER_HEAD = `<!--banner-head--><script>try{var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),x=(localStorage.getItem('spindraw:banner')||'').split(',');${JSON.stringify(BANNERS.map(b => [b.id, b.from, b.to]))}.forEach(function(b){if(t>=b[1]&&t<=b[2]&&x.indexOf(b[0])<0)document.documentElement.dataset.banner=b[0]})}catch(e){}</script><!--/banner-head-->`;
 const BANNER_BODY = `<!--banner--><div class="site-banner" role="region" aria-label="Announcement">${BANNERS.map(b => `<a class="site-banner-link b-${b.id}" href="${b.href}"><span class="site-banner-tag">${b.tag}</span> ${b.text} <b>${b.cta}</b></a>`).join('')}<button class="site-banner-x" type="button" aria-label="Dismiss announcement" onclick="var h=document.documentElement;try{localStorage.setItem('spindraw:banner',(localStorage.getItem('spindraw:banner')||'')+','+h.dataset.banner)}catch(e){}delete h.dataset.banner">×</button></div><!--/banner-->`;
-const NO_BANNER = /(^|\/)(overlay\.html|online-bingo\/|bingo(-card|-print)?\.html)/;
+const NO_BANNER = /(^|\/)(overlay\.html|online-bingo\/|bingo(-card|-print)?\.html|squares\.html)/;
 function withBanner(html, rel) {
   html = html.replace(/<!--banner-head-->[\s\S]*?<!--\/banner-head-->/, '').replace(/<!--banner-->[\s\S]*?<!--\/banner-->\n?/, '');
   if (NO_BANNER.test(rel)) return html;
@@ -1374,7 +1386,7 @@ Allow: /
 Sitemap: ${SITE}/sitemap.xml
 `);
 // The hand-written pages get the same fingerprints.
-for (const page of ['app.html', 'overlay.html', 'verify.html', 'privacy.html', 'bingo.html', 'bingo-card.html', 'bingo-print.html']) {
+for (const page of ['app.html', 'overlay.html', 'verify.html', 'privacy.html', 'bingo.html', 'bingo-card.html', 'bingo-print.html', 'squares.html']) {
   const file = join(ROOT, page);
   writeFileSync(file, withBanner(stampCss(stampScripts(readFileSync(file, 'utf8'), VERSIONS)), page));
 }
@@ -1386,6 +1398,7 @@ write('online-bingo/print/index.html', readFileSync(join(ROOT, 'bingo-print.html
 // app.html (already stamped with script fingerprints), so the app itself is only written once.
 const APP_TEMPLATE = readFileSync(join(ROOT, 'app.html'), 'utf8');
 const BINGO_TEMPLATE = readFileSync(join(ROOT, 'bingo.html'), 'utf8');
+const SQUARES_TEMPLATE = readFileSync(join(ROOT, 'squares.html'), 'utf8');
 const plain = h => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const cap = t => t.replace(/^./, ch => ch.toUpperCase());
 const prettyDate = d => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -1404,7 +1417,7 @@ for (const g of GUIDES.filter(x => x.play)) {
     ? `<tr class="is-current"><td><strong>${esc(name)}</strong> (this page)</td><td>${esc(best)}</td><td>${esc(names)}</td><td>${esc(win)}</td><td>${esc(len)}</td></tr>`
     : `<tr><td><a href="/${slug}/">${esc(name)}</a></td><td>${esc(best)}</td><td>${esc(names)}</td><td>${esc(win)}</td><td>${esc(len)}</td></tr>`).join('\n    ')}</tbody>
 </table></div>`;
-  let html = g.play === 'bingo' ? BINGO_TEMPLATE : APP_TEMPLATE;
+  let html = { bingo: BINGO_TEMPLATE, squares: SQUARES_TEMPLATE }[g.play] ?? APP_TEMPLATE;
   html = html.replace(/\s*<meta name="robots" content="noindex"><!-- template:[^>]*-->/, '');
   const swap = (re, to) => { if (!re.test(html)) throw new Error(`game page ${g.slug}: ${re}`); html = html.replace(re, to); };
   swap(/<title>[^<]*<\/title>/, `<title>${esc(g.title)}</title>`);
@@ -1419,7 +1432,7 @@ for (const g of GUIDES.filter(x => x.play)) {
   swap(/(<link rel="stylesheet" href="\/css\/style.css(?:\?v=\w+)?">)/, `$1\n  <link rel="stylesheet" href="/css/site.css">\n  ${schema.map(ld).join('\n  ')}`);
   swap(/<body([^>]*)>/, `<body$1 data-start-mode="${g.play}"${g.fill ? ` data-fill="${g.fill}"` : ''}>`);
   html = html.replace(/\s*<h1 class="sr-only">[^<]*<\/h1>/, '');
-  swap(/<main class="(app|bingo-app)">/, `<div class="game-intro"><div class="crumbs"><a href="/">SpinDraw</a> / ${esc(cap(g.nav))}</div><h1 class="game-intro-title">${esc(g.h1)}</h1><p class="game-intro-lede">${esc(g.lede)}</p></div>\n  <main class="$1">`);
+  swap(/<main class="(app|bingo-app|squares-app)">/, `<div class="game-intro"><div class="crumbs"><a href="/">SpinDraw</a> / ${esc(cap(g.nav))}</div><h1 class="game-intro-title">${esc(g.h1)}</h1><p class="game-intro-lede">${esc(g.lede)}</p></div>\n  <main class="$1">`);
   swap(/<\/main>/, `</main>
   <div class="page game-guide">
     <article class="prose">
@@ -1430,7 +1443,7 @@ for (const g of GUIDES.filter(x => x.play)) {
       <h2 id="how-to">${esc(g.stepsTitle)}</h2>
       <ol>${g.steps.map(t => `\n        <li>${t}</li>`).join('')}
       </ol>${g.body}
-${g.play === 'bingo' ? '' : `      <h2>Which SpinDraw game should you use?</h2>
+${['bingo', 'squares'].includes(g.play) ? '' : `      <h2>Which SpinDraw game should you use?</h2>
       <p>Every game uses the same locked fair draw, so the odds are identical. Pick the one that suits your list and your crowd.</p>
       ${table}`}
       <h2>Questions</h2>

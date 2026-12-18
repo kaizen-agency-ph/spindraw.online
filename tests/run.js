@@ -12,6 +12,7 @@ import { BracketSim, preRunBracket, BRACKET_WINNERS } from '../js/games/bracket-
 import { matchReport } from '../js/games/match-report.js';
 import * as BINGO from '../js/bingo/core.js';
 import { spinReason } from '../js/spin-state.js';
+import * as SQ from '../js/squares/core.js';
 import { SEASONS, SEASON_IDS, SPRITE_PAL, SEASON_FIGHTER_GRIDS, SEASON_HORSE_GRIDS, seasonOf, withSeason } from '../js/games/seasons.js';
 import { SONGS, CHORDS, songBars } from '../js/games/music.js';
 import { ALL_GRIDS, HORSE_GRIDS } from '../js/games/sprites.js';
@@ -405,6 +406,45 @@ await test('bracket: the match report rebuilds the drawn winners in order', () =
   assert.equal(r.rounds.flat().length, r.rounds.length);
 });
 
+await test('squares: numbers are fixed by the seed, the names and the public word', async () => {
+  const seed = 'e'.repeat(64), cells = SQ.placeNames(SQ.emptyGrid(), [{ name: 'Ana', weight: 60 }, { name: 'Ben', weight: 60 }]).cells;
+  const h = await SQ.gridHash(['Home', 'Away'], cells), d = await SQ.drawDigits(seed, h, 'mango');
+  for (const axis of [d.cols, d.rows]) assert.deepEqual([...axis].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.deepEqual(d, await SQ.drawDigits(seed, h, 'mango'));
+  assert.notDeepEqual(d, await SQ.drawDigits(seed, h, 'apple'));
+  const moved = [...cells]; moved[cells.indexOf('Ana')] = 'Ben';
+  const h2 = await SQ.gridHash(['Home', 'Away'], moved);
+  assert.notEqual(await SQ.squaresCommit(seed, h), await SQ.squaresCommit(seed, h2));
+  assert.deepEqual(SQ.unpackGrid(JSON.parse(JSON.stringify(SQ.packGrid(cells)))), cells);
+  assert.throws(() => SQ.unpackGrid({ names: ['A'], at: Array(100).fill(2) }));
+  await assert.rejects(SQ.drawDigits('nope', h));
+});
+
+await test('squares: every digit lands evenly on every position', async () => {
+  const N = 2000, hits = Array.from({ length: 10 }, () => Array(10).fill(0));
+  const draws = await Promise.all(Array.from({ length: N }, () => SQ.drawDigits(fair.newSeed(), 'g')));
+  for (const d of draws) d.cols.forEach((v, i) => hits[i][v]++);
+  const chi = hits.flat().reduce((s, c) => s + (c - N / 10) ** 2 / (N / 10), 0);
+  assert.ok(chi < 140, `chi-square ${chi.toFixed(1)}`); // df 81, p well under 0.0001
+  const same = draws.filter(d => d.cols.join() === d.rows.join()).length;
+  assert.ok(same < 3, 'top and side are drawn separately');
+});
+
+await test('squares: winning square, random placing and even shares', () => {
+  const d = { cols: [4, 7, 0, 1, 2, 3, 5, 6, 8, 9], rows: [9, 8, 0, 6, 5, 4, 3, 2, 1, 7] };
+  assert.equal(SQ.winningSquare(d, 17, 10), 21);           // 7 is column 2, 0 is row 3
+  assert.equal(SQ.winningSquare(d, 7, 0), 21);
+  assert.equal(SQ.winningSquare(d, 4, 29), 0);
+  for (const bad of [[NaN, 3], [3, NaN], [-1, 0], [1.5, 2]]) assert.equal(SQ.winningSquare(d, ...bad), -1);
+  const start = SQ.emptyGrid(); start[5] = 'Zed';
+  const r = SQ.placeNames(start, [{ name: 'Ana', weight: 3 }, { name: 'Ben', weight: 200 }]);
+  assert.equal(r.cells[5], 'Zed'); assert.equal(r.placed, 99); assert.equal(r.left, 104); assert.equal(r.cells.filter(c => c === 'Ana').length, 3);
+  for (const n of [1, 3, 8, 12, 30, 99, 100]) {
+    const names = Array.from({ length: n }, (_, i) => `P${i}`), full = SQ.shareEvenly(SQ.emptyGrid(), names), c = names.map(x => full.filter(y => y === x).length);
+    assert.equal(c.reduce((a, b) => a + b), 100); assert.ok(Math.max(...c) - Math.min(...c) <= 1, `${n}: ${c}`);
+  }
+});
+
 await test('raffle ticket numbers: ranges, zeros, unsold tickets and bad input', () => {
   assert.deepEqual(ticketNumbers('1', '5').numbers, ['1', '2', '3', '4', '5']);
   assert.deepEqual(ticketNumbers('001', '12', '2-9, 11').numbers, ['001', '010', '012']);
@@ -446,7 +486,7 @@ await test('seasonal banner: right season on each date, closing one keeps the ot
   assert.equal(show('2026-11-30'), undefined);
   assert.equal(show('2026-12-19'), 'xmas-2026'); assert.equal(show('2026-12-26'), 'xmas-2026');
   assert.equal(show('2026-12-27'), 'newyear-2027'); assert.equal(show('2027-01-02'), 'newyear-2027');
-  assert.equal(show('2027-01-03'), undefined); assert.equal(show('2027-12-20'), undefined);
+  assert.equal(show('2027-01-03'), undefined); assert.equal(show('2027-01-11'), 'squares-2027'); assert.equal(show('2027-02-14'), 'squares-2027'); assert.equal(show('2027-02-15'), undefined); assert.equal(show('2027-12-20'), undefined);
   assert.equal(show('2026-12-19', 'bingo-2026-11,xmas-2026'), undefined);
   assert.equal(show('2026-12-28', 'bingo-2026-11,xmas-2026'), 'newyear-2027');
   assert.ok(!readFileSync('overlay.html', 'utf8').includes('site-banner'));

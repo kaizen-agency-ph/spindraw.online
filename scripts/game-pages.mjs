@@ -410,6 +410,92 @@ export const GAME_GUIDES = [
     ],
   },
   {
+    slug: 'football-squares',
+    play: 'squares',
+    nav: 'Football squares generator',
+    short: 'Squares',
+    published: '2026-12-19',
+    updated: '2026-12-19',
+    title: 'Football Squares Generator: Free Grid With Names | SpinDraw',
+    description: 'Free football squares generator: add names to a 10x10 grid, draw random numbers, find each quarter’s winner and print it. Works for Super Bowl squares too.',
+    h1: 'Football squares generator with names and random numbers',
+    lede: 'Fill a 10 × 10 grid with names, lock it, and draw the numbers in front of everyone. Then type the score each quarter to see who won. Free to use and print, with a link that proves the numbers came after the names.',
+    answer: 'Football squares is a party game played on a grid of 100 squares. People claim squares, then the digits 0 to 9 are drawn at random across the top and down the side. At the end of each quarter, the square where the last digits of the two scores meet wins. This free generator fills the grid, draws the numbers, finds the winners and prints it.',
+    glance: [
+      ['Grid', '10 × 10, 100 squares'],
+      ['Players', 'From 2 to 100 names'],
+      ['Filling it', 'Tap squares by hand, place a list at random, or share all 100 evenly'],
+      ['Numbers', '0 to 9 on each side, drawn after the names are locked'],
+      ['Winners', '1st quarter, halftime, 3rd quarter and final score'],
+      ['Printing', 'Filled in or blank, one landscape page'],
+      ['Price', 'Free, no sign-up'],
+    ],
+    stepsTitle: 'How to make a football squares grid',
+    steps: [
+      'Type the <strong>two team names</strong>: one goes across the top, the other down the side.',
+      'Fill the squares. Type a name and <strong>tap squares</strong> to claim them, or paste a list and click <strong>Place at random</strong> or <strong>Share all 100 evenly</strong>.',
+      'Click <strong>Lock the grid</strong> and let people take a photo of the code. From here, no name can move.',
+      'Click <strong>Draw the numbers</strong>. The digits 0 to 9 appear across the top and down the side.',
+      '<strong>Print the grid</strong> or copy the verify link so everyone can find their square.',
+      'At the end of each quarter, type the score. The winning square lights up with the name.',
+    ],
+    body: `
+<h2>How do football squares work?</h2>
+<p>Each square sits where a column and a row meet, so it has two numbers: one for the team across the top and one for the team down the side. When a quarter ends, take the <a href="https://www.si.com/nfl/how-do-super-bowl-squares-work" rel="noopener">last digit of each team’s score</a> and find where they meet.</p>
+<p>Say the home team runs across the top and the away team down the side, and the quarter ends home 17, away 10. Look for 7 across the top and 0 down the side. Whoever holds that square wins the quarter.</p>
+<h2>What about overtime, repeat winners and empty squares?</h2>
+<p>Agree on these before kickoff. They cause nearly every argument.</p>
+<ul>
+  <li><strong>Overtime:</strong> the usual rule is that the <a href="https://www.wikihow.com/Play-Football-Squares" rel="noopener">final score replaces the 4th quarter score</a>, overtime included. That’s how the last box here works: it asks for the final score.</li>
+  <li><strong>The score doesn’t change:</strong> if a quarter ends with the same last digits as the one before, the same square wins again. That’s allowed in most games.</li>
+  <li><strong>Nobody holds the winning square:</strong> decide whether the prize rolls over to the next quarter or goes to the nearest taken square. To avoid it, use <strong>Share all 100 evenly</strong> so no square is empty.</li>
+</ul>
+<h2>What are the best numbers to get?</h2>
+<p>wikiHow’s guide, reviewed by a sports commentator, names <a href="https://www.wikihow.com/Play-Football-Squares" rel="noopener">0, 3 and 7 as the best numbers and 2, 5 and 8 as the least likely to win</a>. A touchdown with the extra point is worth 7 and a field goal is worth 3, so scores often end in those digits or their sums.</p>
+<p>That’s why the order matters. If people could see the numbers first, everyone would grab the 0s and 7s. Claim the squares first, then draw.</p>
+<h2>How many squares should each person get?</h2>
+<div class="table-scroll"><table class="compare">
+  <thead><tr><th>People</th><th>Squares each</th><th>Left over</th></tr></thead>
+  <tbody>
+    <tr><td>5</td><td>20</td><td>0</td></tr>
+    <tr><td>8</td><td>12</td><td>4</td></tr>
+    <tr><td>10</td><td>10</td><td>0</td></tr>
+    <tr><td>12</td><td>8</td><td>4</td></tr>
+    <tr><td>15</td><td>6</td><td>10</td></tr>
+    <tr><td>20</td><td>5</td><td>0</td></tr>
+    <tr><td>25</td><td>4</td><td>0</td></tr>
+    <tr><td>30</td><td>3</td><td>10</td></tr>
+    <tr><td>50</td><td>2</td><td>0</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Share all 100 evenly</strong> does this for you and gives out the leftover squares at random, one per person. Want someone to have an exact number? Write <em>Ana x5</em> in the list and click <strong>Place at random</strong>.</p>
+<h2>Why lock the names before drawing the numbers?</h2>
+<p>With paper squares, people have to trust whoever pulled the numbers out of the hat. Here, locking the grid shows a code made from the names, the teams and a secret random seed. The numbers come from that same seed, and the page shows them to nobody until you draw. Change one name and the code no longer matches. For a draw nobody could peek at, let someone else choose the <strong>public word</strong> after you lock: it changes the numbers, and you can’t know it in advance.</p>
+<p>After the draw, the verify link reveals the seed. Anyone who opens it can watch their own browser draw the same numbers and compare the code with the photo they took.</p>
+<h2>Super Bowl squares</h2>
+<p>The same grid works for the biggest game of the season. <a href="https://www.nfl.com/news/super-bowl-lxi-event-info-overview" rel="noopener">Super Bowl LXI is on Sunday, February 14, 2027</a>. Set the grid up as soon as the two teams are known, send the list round during the week, and draw the numbers when everyone’s in the room before kickoff. It works for any college or pro football game too.</p>
+<h2>Ideas for what to play for</h2>
+<ul>
+  <li>First pick of the snacks, or the good seat on the sofa, each quarter</li>
+  <li>The losing side does the washing up</li>
+  <li>Small wrapped prizes, one per quarter and a bigger one for the final score</li>
+  <li>An office prize drawn the same way you’d run an <a href="/office-raffle/">office raffle</a></li>
+</ul>
+<p>Watching with a crowd that doesn’t care about football? Run a side game of <a href="/online-bingo/">online bingo</a> at halftime, or pick who does the snack run with a <a href="/horse-race-name-picker/">horse race</a>.</p>
+<h2>Before you charge for squares</h2>
+<p>This page is for fun. It doesn’t take payments or hold prizes. If you plan to charge for squares, even for a good cause, check your local rules first: in many places that counts as gambling or a raffle and may need a licence, or may not be allowed. This isn’t legal advice.</p>
+<p><small>SpinDraw isn’t affiliated with, endorsed by or sponsored by the NFL or any team. Super Bowl is a trademark of the National Football League.</small></p>`,
+    faq: [
+      ['Is this football squares generator free?', 'Yes. Filling the grid, drawing the numbers, checking winners and printing are all free, with no sign-up.'],
+      ['When should the numbers be drawn?', 'After every square is claimed. If people can see the numbers first, they’ll pick the squares most likely to win. Here the draw only happens once the names are locked.'],
+      ['Who wins at the end of a quarter?', 'Take the last digit of each team’s score. The square where the top team’s digit and the side team’s digit meet wins. With a score of 17 to 10, that’s 7 and 0.'],
+      ['How do football squares work with overtime?', 'Usually the final score, overtime included, replaces the 4th quarter score. Agree on it before kickoff.'],
+      ['Can I print the squares?', 'Yes. Print the grid with names and numbers, or print a blank one and fill it in by hand. It fits one landscape page.'],
+      ['Can the same person win more than once?', 'Yes. If the score doesn’t change between quarters, or the same last digits come up again, the same square wins again.'],
+      ['Does everyone need the same number of squares?', 'No. Share all 100 evenly, or write “Ana x5” to give someone five squares.'],
+    ],
+  },
+  {
     slug: 'online-bingo',
     play: 'bingo',
     nav: 'Online bingo',

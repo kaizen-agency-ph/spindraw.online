@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script type="importmap">{"imports":{"/js/app.js":"/js/app.js?v=a89a0e97b7","/js/bingo/card.js":"/js/bingo/card.js?v=b48175690d","/js/bingo/core.js":"/js/bingo/core.js?v=bb4918e1ad","/js/bingo/host.js":"/js/bingo/host.js?v=495cb78ad9","/js/bingo/print.js":"/js/bingo/print.js?v=4dcfcaf101","/js/bingo/ui.js":"/js/bingo/ui.js?v=2813503ff1","/js/bingo/verify.js":"/js/bingo/verify.js?v=d9aadd1108","/js/fair.js":"/js/fair.js?v=8fe5497132","/js/feedback.js":"/js/feedback.js?v=436371bb66","/js/fx.js":"/js/fx.js?v=047bfc8d2b","/js/games/battle-sim.js":"/js/games/battle-sim.js?v=a8ab03a11a","/js/games/bracket-sim.js":"/js/games/bracket-sim.js?v=a1d99bf709","/js/games/horse-sim.js":"/js/games/horse-sim.js?v=07b5b3f0b1","/js/games/index.js":"/js/games/index.js?v=a2604254a6","/js/games/match-report.js":"/js/games/match-report.js?v=ad4199c1ae","/js/games/music.js":"/js/games/music.js?v=840f939eee","/js/games/race-sim.js":"/js/games/race-sim.js?v=0d236ff439","/js/games/rng.js":"/js/games/rng.js?v=bb782d9059","/js/games/seasons.js":"/js/games/seasons.js?v=3d08bb3984","/js/games/sprites.js":"/js/games/sprites.js?v=e24d19673c","/js/home-demo.js":"/js/home-demo.js?v=9a5d275177","/js/images.js":"/js/images.js?v=bc0b156257","/js/intake.js":"/js/intake.js?v=79106423b6","/js/overlay.js":"/js/overlay.js?v=2d2f5ee9cd","/js/spin-state.js":"/js/spin-state.js?v=f8452059b2","/js/squares/core.js":"/js/squares/core.js?v=2bec0d8d01","/js/squares/grid.js":"/js/squares/grid.js?v=7a8d984c8f","/js/squares/host.js":"/js/squares/host.js?v=b673cc757e","/js/squares/verify.js":"/js/squares/verify.js?v=7b97552ab0","/js/sync.js":"/js/sync.js?v=2f2cb7fefc","/js/theme.js":"/js/theme.js?v=98a8f19e0c","/js/verify.js":"/js/verify.js?v=f090d0b86d","/js/wheel.js":"/js/wheel.js?v=f2249f2bf9","/js/winner-card.js":"/js/winner-card.js?v=e18d7ef520"}}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><!-- template: the indexable page is /football-squares/ -->
+  <script>try{var t=localStorage.getItem('spindraw:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z58QLX9W8M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z58QLX9W8M');
+  </script>
+  <link rel="canonical" href="https://spindraw.online/football-squares/">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SpinDraw">
+  <meta property="og:title" content="Football Squares Generator | SpinDraw">
+  <meta property="og:description" content="Free football squares generator.">
+  <meta property="og:url" content="https://spindraw.online/football-squares/">
+  <meta property="og:image" content="https://spindraw.online/media/game-squares.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="SpinDraw football squares grid">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Football Squares Generator | SpinDraw</title>
+  <meta name="description" content="Free football squares generator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=63d2b0b78d">
+  <link rel="stylesheet" href="/css/bingo.css?v=311efb883e">
+  <link rel="stylesheet" href="/css/squares.css?v=a61d4464f9">
+  <script type="module" src="/js/squares/host.js?v=b673cc757e"></script>
+</head>
+<body class="bingo-page squares-page">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark"></span>SpinDraw</a>
+    <div class="topbar-actions">
+      <button class="btn ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+    </div>
+  </header>
+
+  <main class="squares-app">
+    <section class="sq-stage" id="stage" aria-label="Squares grid">
+      <div class="sq-bar">
+        <p class="sq-status" id="status" aria-live="polite"></p>
+        <button class="btn primary big" type="button" id="drawBtn">Draw the numbers</button>
+      </div>
+      <div class="sq-sheet">
+        <h2 class="sq-title" id="sheetTitle"></h2>
+        <div class="sq-board">
+          <div class="sq-top" id="teamTop"></div>
+          <div class="sq-side"><span id="teamSide"></span></div>
+          <div class="sq-grid" id="grid" role="group" aria-label="100 squares"></div>
+        </div>
+        <p class="sq-foot" id="sheetFoot"></p>
+      </div>
+    </section>
+
+    <aside class="bingo-panel">
+      <section class="panel-box">
+        <h2>1. Teams</h2>
+        <label class="field">Name this grid<input id="title" maxlength="60" placeholder="Sunday game squares" autocomplete="off"></label>
+        <div class="sq-two">
+          <label class="field">Team across the top<input id="top" maxlength="30" autocomplete="off"></label>
+          <label class="field">Team down the side<input id="side" maxlength="30" autocomplete="off"></label>
+        </div>
+      </section>
+
+      <section class="panel-box" id="nameBox">
+        <h2>2. Fill the squares</h2>
+        <label class="field">Pick squares by hand<input id="brush" maxlength="40" placeholder="Type a name, then tap squares" autocomplete="off"></label>
+        <p class="hint">Tap a square to claim it for that name. Tap it again to clear it.</p>
+        <label class="field">Or place a list at random
+          <textarea id="list" rows="4" spellcheck="false" placeholder="One name per line&#10;Ana x5 gives Ana 5 squares"></textarea>
+        </label>
+        <div class="row wrap"><button class="btn" type="button" id="placeBtn">Place at random</button><button class="btn" type="button" id="evenBtn">Share all 100 evenly</button></div>
+        <button class="btn ghost small-btn" type="button" id="clearBtn">Clear the squares</button>
+      </section>
+
+      <section class="panel-box">
+        <h2>3. Draw the numbers</h2>
+        <p class="hint">Lock the grid first to show a code that fixes every name and the numbers to come. You can also let someone else pick a public word before the draw.</p>
+        <div class="row"><button class="btn" type="button" id="lockBtn">Lock the grid</button><input id="salt" maxlength="40" placeholder="Public word (optional)" aria-label="Public word" autocomplete="off" disabled></div>
+        <p class="sq-code" id="code" hidden></p>
+      </section>
+
+      <section class="panel-box" id="scoreBox">
+        <h2>4. Find the winners</h2>
+        <p class="hint" id="scoreHint">Once the numbers are drawn, type the score at the end of each quarter.</p>
+        <div class="sq-scores" id="scores"></div>
+      </section>
+
+      <section class="panel-box">
+        <h2>5. Print and share</h2>
+        <div class="row wrap"><button class="btn" type="button" id="printBtn">Print this grid</button><button class="btn" type="button" id="printBlank">Print a blank grid</button></div>
+        <button class="btn" type="button" id="copyLink" disabled>Copy verify link</button>
+        <p class="hint">The link lets anyone re-run the draw and see the finished grid. It works for 7 days.</p>
+        <div class="row wrap"><button class="btn ghost small-btn" type="button" id="againBtn">New game, same names</button><button class="btn ghost small-btn" type="button" id="newBtn">Start over</button></div>
+      </section>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/js/theme.js?v=98a8f19e0c"></script>
+</body>
+</html>

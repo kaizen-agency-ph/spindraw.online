@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script type="importmap">{"imports":{"/js/app.js":"/js/app.js?v=a89a0e97b7","/js/bingo/card.js":"/js/bingo/card.js?v=b48175690d","/js/bingo/core.js":"/js/bingo/core.js?v=bb4918e1ad","/js/bingo/host.js":"/js/bingo/host.js?v=495cb78ad9","/js/bingo/print.js":"/js/bingo/print.js?v=4dcfcaf101","/js/bingo/ui.js":"/js/bingo/ui.js?v=2813503ff1","/js/bingo/verify.js":"/js/bingo/verify.js?v=d9aadd1108","/js/fair.js":"/js/fair.js?v=8fe5497132","/js/feedback.js":"/js/feedback.js?v=436371bb66","/js/fx.js":"/js/fx.js?v=047bfc8d2b","/js/games/battle-sim.js":"/js/games/battle-sim.js?v=a8ab03a11a","/js/games/bracket-sim.js":"/js/games/bracket-sim.js?v=a1d99bf709","/js/games/horse-sim.js":"/js/games/horse-sim.js?v=07b5b3f0b1","/js/games/index.js":"/js/games/index.js?v=a2604254a6","/js/games/match-report.js":"/js/games/match-report.js?v=ad4199c1ae","/js/games/music.js":"/js/games/music.js?v=840f939eee","/js/games/race-sim.js":"/js/games/race-sim.js?v=0d236ff439","/js/games/rng.js":"/js/games/rng.js?v=bb782d9059","/js/games/seasons.js":"/js/games/seasons.js?v=3d08bb3984","/js/games/sprites.js":"/js/games/sprites.js?v=e24d19673c","/js/home-demo.js":"/js/home-demo.js?v=9a5d275177","/js/images.js":"/js/images.js?v=bc0b156257","/js/intake.js":"/js/intake.js?v=79106423b6","/js/overlay.js":"/js/overlay.js?v=2d2f5ee9cd","/js/spin-state.js":"/js/spin-state.js?v=f8452059b2","/js/squares/core.js":"/js/squares/core.js?v=2bec0d8d01","/js/squares/grid.js":"/js/squares/grid.js?v=7a8d984c8f","/js/squares/host.js":"/js/squares/host.js?v=b673cc757e","/js/squares/verify.js":"/js/squares/verify.js?v=7b97552ab0","/js/sync.js":"/js/sync.js?v=2f2cb7fefc","/js/theme.js":"/js/theme.js?v=98a8f19e0c","/js/verify.js":"/js/verify.js?v=f090d0b86d","/js/wheel.js":"/js/wheel.js?v=f2249f2bf9","/js/winner-card.js":"/js/winner-card.js?v=e18d7ef520"}}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem('spindraw:theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z58QLX9W8M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z58QLX9W8M');
+  </script>
+  <link rel="canonical" href="https://spindraw.online/football-squares/">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SpinDraw">
+  <meta property="og:title" content="Football Squares Generator: Free Grid With Names | SpinDraw">
+  <meta property="og:description" content="Free football squares generator: add names to a 10x10 grid, draw random numbers, find each quarter’s winner and print it. Works for Super Bowl squares too.">
+  <meta property="og:url" content="https://spindraw.online/football-squares/">
+  <meta property="og:image" content="https://spindraw.online/media/game-squares.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="SpinDraw Football squares generator">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Football Squares Generator: Free Grid With Names | SpinDraw</title>
+  <meta name="description" content="Free football squares generator: add names to a 10x10 grid, draw random numbers, find each quarter’s winner and print it. Works for Super Bowl squares too.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=63d2b0b78d">
+  <link rel="stylesheet" href="/css/site.css?v=9927d2f958">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Football squares generator","url":"https://spindraw.online/football-squares/","description":"Free football squares generator: add names to a 10x10 grid, draw random numbers, find each quarter’s winner and print it. Works for Super Bowl squares too.","image":"https://spindraw.online/media/game-squares.jpg","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Grid: 10 × 10, 100 squares","Players: From 2 to 100 names","Filling it: Tap squares by hand, place a list at random, or share all 100 evenly","Numbers: 0 to 9 on each side, drawn after the names are locked","Winners: 1st quarter, halftime, 3rd quarter and final score","Printing: Filled in or blank, one landscape page","Price: Free, no sign-up"],"dateModified":"2026-12-19","datePublished":"2026-12-19","publisher":{"@type":"Organization","name":"SpinDraw","url":"https://spindraw.online/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to make a football squares grid","description":"Football squares is a party game played on a grid of 100 squares. People claim squares, then the digits 0 to 9 are drawn at random across the top and down the side. At the end of each quarter, the square where the last digits of the two scores meet wins. This free generator fills the grid, draws the numbers, finds the winners and prints it.","totalTime":"PT2M","tool":{"@type":"HowToTool","name":"SpinDraw Football squares generator"},"step":[{"@type":"HowToStep","position":1,"text":"Type the two team names: one goes across the top, the other down the side.","url":"https://spindraw.online/football-squares/#how-to"},{"@type":"HowToStep","position":2,"text":"Fill the squares. Type a name and tap squares to claim them, or paste a list and click Place at random or Share all 100 evenly.","url":"https://spindraw.online/football-squares/#how-to"},{"@type":"HowToStep","position":3,"text":"Click Lock the grid and let people take a photo of the code. From here, no name can move.","url":"https://spindraw.online/football-squares/#how-to"},{"@type":"HowToStep","position":4,"text":"Click Draw the numbers. The digits 0 to 9 appear across the top and down the side.","url":"https://spindraw.online/football-squares/#how-to"},{"@type":"HowToStep","position":5,"text":"Print the grid or copy the verify link so everyone can find their square.","url":"https://spindraw.online/football-squares/#how-to"},{"@type":"HowToStep","position":6,"text":"At the end of each quarter, type the score. The winning square lights up with the name.","url":"https://spindraw.online/football-squares/#how-to"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SpinDraw","item":"https://spindraw.online/"},{"@type":"ListItem","position":2,"name":"Football squares generator","item":"https://spindraw.online/football-squares/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this football squares generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Filling the grid, drawing the numbers, checking winners and printing are all free, with no sign-up."}},{"@type":"Question","name":"When should the numbers be drawn?","acceptedAnswer":{"@type":"Answer","text":"After every square is claimed. If people can see the numbers first, they’ll pick the squares most likely to win. Here the draw only happens once the names are locked."}},{"@type":"Question","name":"Who wins at the end of a quarter?","acceptedAnswer":{"@type":"Answer","text":"Take the last digit of each team’s score. The square where the top team’s digit and the side team’s digit meet wins. With a score of 17 to 10, that’s 7 and 0."}},{"@type":"Question","name":"How do football squares work with overtime?","acceptedAnswer":{"@type":"Answer","text":"Usually the final score, overtime included, replaces the 4th quarter score. Agree on it before kickoff."}},{"@type":"Question","name":"Can I print the squares?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print the grid with names and numbers, or print a blank one and fill it in by hand. It fits one landscape page."}},{"@type":"Question","name":"Can the same person win more than once?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the score doesn’t change between quarters, or the same last digits come up again, the same square wins again."}},{"@type":"Question","name":"Does everyone need the same number of squares?","acceptedAnswer":{"@type":"Answer","text":"No. Share all 100 evenly, or write “Ana x5” to give someone five squares."}}]}</script>
+  <link rel="stylesheet" href="/css/bingo.css?v=311efb883e">
+  <link rel="stylesheet" href="/css/squares.css?v=a61d4464f9">
+  <script type="module" src="/js/squares/host.js?v=b673cc757e"></script>
+  <!--banner-head--><script>try{var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),x=(localStorage.getItem('spindraw:banner')||'').split(',');[["xmas-2026","2026-12-01","2026-12-26"],["newyear-2027","2026-12-27","2027-01-02"],["squares-2027","2027-01-11","2027-02-14"]].forEach(function(b){if(t>=b[1]&&t<=b[2]&&x.indexOf(b[0])<0)document.documentElement.dataset.banner=b[0]})}catch(e){}</script><!--/banner-head-->
+</head>
+<body class="bingo-page squares-page" data-start-mode="squares">
+  <!--banner--><div class="site-banner" role="region" aria-label="Announcement"><a class="site-banner-link b-xmas-2026" href="/horse-race-name-picker/?theme=christmas"><span class="site-banner-tag">Xmas</span> Running a Christmas raffle? <b>Let the reindeer race for it →</b></a><a class="site-banner-link b-newyear-2027" href="/horse-race-name-picker/?theme=newyear"><span class="site-banner-tag">2027</span> New Year draw coming up? <b>Race for it with fireworks →</b></a><a class="site-banner-link b-squares-2027" href="/football-squares/"><span class="site-banner-tag">New</span> Watching the big game together? <b>Make a free football squares grid →</b></a><button class="site-banner-x" type="button" aria-label="Dismiss announcement" onclick="var h=document.documentElement;try{localStorage.setItem('spindraw:banner',(localStorage.getItem('spindraw:banner')||'')+','+h.dataset.banner)}catch(e){}delete h.dataset.banner">×</button></div><!--/banner-->
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark"></span>SpinDraw</a>
+    <div class="topbar-actions">
+      <button class="btn ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+    </div>
+  </header>
+
+  <div class="game-intro"><div class="crumbs"><a href="/">SpinDraw</a> / Football squares generator</div><h1 class="game-intro-title">Football squares generator with names and random numbers</h1><p class="game-intro-lede">Fill a 10 × 10 grid with names, lock it, and draw the numbers in front of everyone. Then type the score each quarter to see who won. Free to use and print, with a link that proves the numbers came after the names.</p></div>
+  <main class="squares-app">
+    <section class="sq-stage" id="stage" aria-label="Squares grid">
+      <div class="sq-bar">
+        <p class="sq-status" id="status" aria-live="polite"></p>
+        <button class="btn primary big" type="button" id="drawBtn">Draw the numbers</button>
+      </div>
+      <div class="sq-sheet">
+        <h2 class="sq-title" id="sheetTitle"></h2>
+        <div class="sq-board">
+          <div class="sq-top" id="teamTop"></div>
+          <div class="sq-side"><span id="teamSide"></span></div>
+          <div class="sq-grid" id="grid" role="group" aria-label="100 squares"></div>
+        </div>
+        <p class="sq-foot" id="sheetFoot"></p>
+      </div>
+    </section>
+
+    <aside class="bingo-panel">
+      <section class="panel-box">
+        <h2>1. Teams</h2>
+        <label class="field">Name this grid<input id="title" maxlength="60" placeholder="Sunday game squares" autocomplete="off"></label>
+        <div class="sq-two">
+          <label class="field">Team across the top<input id="top" maxlength="30" autocomplete="off"></label>
+          <label class="field">Team down the side<input id="side" maxlength="30" autocomplete="off"></label>
+        </div>
+      </section>
+
+      <section class="panel-box" id="nameBox">
+        <h2>2. Fill the squares</h2>
+        <label class="field">Pick squares by hand<input id="brush" maxlength="40" placeholder="Type a name, then tap squares" autocomplete="off"></label>
+        <p class="hint">Tap a square to claim it for that name. Tap it again to clear it.</p>
+        <label class="field">Or place a list at random
+          <textarea id="list" rows="4" spellcheck="false" placeholder="One name per line&#10;Ana x5 gives Ana 5 squares"></textarea>
+        </label>
+        <div class="row wrap"><button class="btn" type="button" id="placeBtn">Place at random</button><button class="btn" type="button" id="evenBtn">Share all 100 evenly</button></div>
+        <button class="btn ghost small-btn" type="button" id="clearBtn">Clear the squares</button>
+      </section>
+
+      <section class="panel-box">
+        <h2>3. Draw the numbers</h2>
+        <p class="hint">Lock the grid first to show a code that fixes every name and the numbers to come. You can also let someone else pick a public word before the draw.</p>
+        <div class="row"><button class="btn" type="button" id="lockBtn">Lock the grid</button><input id="salt" maxlength="40" placeholder="Public word (optional)" aria-label="Public word" autocomplete="off" disabled></div>
+        <p class="sq-code" id="code" hidden></p>
+      </section>
+
+      <section class="panel-box" id="scoreBox">
+        <h2>4. Find the winners</h2>
+        <p class="hint" id="scoreHint">Once the numbers are drawn, type the score at the end of each quarter.</p>
+        <div class="sq-scores" id="scores"></div>
+      </section>
+
+      <section class="panel-box">
+        <h2>5. Print and share</h2>
+        <div class="row wrap"><button class="btn" type="button" id="printBtn">Print this grid</button><button class="btn" type="button" id="printBlank">Print a blank grid</button></div>
+        <button class="btn" type="button" id="copyLink" disabled>Copy verify link</button>
+        <p class="hint">The link lets anyone re-run the draw and see the finished grid. It works for 7 days.</p>
+        <div class="row wrap"><button class="btn ghost small-btn" type="button" id="againBtn">New game, same names</button><button class="btn ghost small-btn" type="button" id="newBtn">Start over</button></div>
+      </section>
+    </aside>
+  </main>
+  <div class="page game-guide">
+    <article class="prose">
+      <aside class="answer" aria-label="Quick answer"><p class="answer-label">Quick answer</p><p>Football squares is a party game played on a grid of 100 squares. People claim squares, then the digits 0 to 9 are drawn at random across the top and down the side. At the end of each quarter, the square where the last digits of the two scores meet wins. This free generator fills the grid, draws the numbers, finds the winners and prints it.</p></aside>
+      <p class="small">Last updated <time datetime="2026-12-19">19 December 2026</time> by <a href="/about/">Vincent Carl Benlot</a></p>
+      <h2>Football squares generator at a glance</h2>
+      <div class="table-scroll"><table class="compare glance"><tbody><tr><th scope="row">Grid</th><td>10 × 10, 100 squares</td></tr><tr><th scope="row">Players</th><td>From 2 to 100 names</td></tr><tr><th scope="row">Filling it</th><td>Tap squares by hand, place a list at random, or share all 100 evenly</td></tr><tr><th scope="row">Numbers</th><td>0 to 9 on each side, drawn after the names are locked</td></tr><tr><th scope="row">Winners</th><td>1st quarter, halftime, 3rd quarter and final score</td></tr><tr><th scope="row">Printing</th><td>Filled in or blank, one landscape page</td></tr><tr><th scope="row">Price</th><td>Free, no sign-up</td></tr></tbody></table></div>
+      <h2 id="how-to">How to make a football squares grid</h2>
+      <ol>
+        <li>Type the <strong>two team names</strong>: one goes across the top, the other down the side.</li>
+        <li>Fill the squares. Type a name and <strong>tap squares</strong> to claim them, or paste a list and click <strong>Place at random</strong> or <strong>Share all 100 evenly</strong>.</li>
+        <li>Click <strong>Lock the grid</strong> and let people take a photo of the code. From here, no name can move.</li>
+        <li>Click <strong>Draw the numbers</strong>. The digits 0 to 9 appear across the top and down the side.</li>
+        <li><strong>Print the grid</strong> or copy the verify link so everyone can find their square.</li>
+        <li>At the end of each quarter, type the score. The winning square lights up with the name.</li>
+      </ol>
+<h2>How do football squares work?</h2>
+<p>Each square sits where a column and a row meet, so it has two numbers: one for the team across the top and one for the team down the side. When a quarter ends, take the <a href="https://www.si.com/nfl/how-do-super-bowl-squares-work" rel="noopener">last digit of each team’s score</a> and find where they meet.</p>
+<p>Say the home team runs across the top and the away team down the side, and the quarter ends home 17, away 10. Look for 7 across the top and 0 down the side. Whoever holds that square wins the quarter.</p>
+<h2>What about overtime, repeat winners and empty squares?</h2>
+<p>Agree on these before kickoff. They cause nearly every argument.</p>
+<ul>
+  <li><strong>Overtime:</strong> the usual rule is that the <a href="https://www.wikihow.com/Play-Football-Squares" rel="noopener">final score replaces the 4th quarter score</a>, overtime included. That’s how the last box here works: it asks for the final score.</li>
+  <li><strong>The score doesn’t change:</strong> if a quarter ends with the same last digits as the one before, the same square wins again. That’s allowed in most games.</li>
+  <li><strong>Nobody holds the winning square:</strong> decide whether the prize rolls over to the next quarter or goes to the nearest taken square. To avoid it, use <strong>Share all 100 evenly</strong> so no square is empty.</li>
+</ul>
+<h2>What are the best numbers to get?</h2>
+<p>wikiHow’s guide, reviewed by a sports commentator, names <a href="https://www.wikihow.com/Play-Football-Squares" rel="noopener">0, 3 and 7 as the best numbers and 2, 5 and 8 as the least likely to win</a>. A touchdown with the extra point is worth 7 and a field goal is worth 3, so scores often end in those digits or their sums.</p>
+<p>That’s why the order matters. If people could see the numbers first, everyone would grab the 0s and 7s. Claim the squares first, then draw.</p>
+<h2>How many squares should each person get?</h2>
+<div class="table-scroll"><table class="compare">
+  <thead><tr><th>People</th><th>Squares each</th><th>Left over</th></tr></thead>
+  <tbody>
+    <tr><td>5</td><td>20</td><td>0</td></tr>
+    <tr><td>8</td><td>12</td><td>4</td></tr>
+    <tr><td>10</td><td>10</td><td>0</td></tr>
+    <tr><td>12</td><td>8</td><td>4</td></tr>
+    <tr><td>15</td><td>6</td><td>10</td></tr>
+    <tr><td>20</td><td>5</td><td>0</td></tr>
+    <tr><td>25</td><td>4</td><td>0</td></tr>
+    <tr><td>30</td><td>3</td><td>10</td></tr>
+    <tr><td>50</td><td>2</td><td>0</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Share all 100 evenly</strong> does this for you and gives out the leftover squares at random, one per person. Want someone to have an exact number? Write <em>Ana x5</em> in the list and click <strong>Place at random</strong>.</p>
+<h2>Why lock the names before drawing the numbers?</h2>
+<p>With paper squares, people have to trust whoever pulled the numbers out of the hat. Here, locking the grid shows a code made from the names, the teams and a secret random seed. The numbers come from that same seed, and the page shows them to nobody until you draw. Change one name and the code no longer matches. For a draw nobody could peek at, let someone else choose the <strong>public word</strong> after you lock: it changes the numbers, and you can’t know it in advance.</p>
+<p>After the draw, the verify link reveals the seed. Anyone who opens it can watch their own browser draw the same numbers and compare the code with the photo they took.</p>
+<h2>Super Bowl squares</h2>
+<p>The same grid works for the biggest game of the season. <a href="https://www.nfl.com/news/super-bowl-lxi-event-info-overview" rel="noopener">Super Bowl LXI is on Sunday, February 14, 2027</a>. Set the grid up as soon as the two teams are known, send the list round during the week, and draw the numbers when everyone’s in the room before kickoff. It works for any college or pro football game too.</p>
+<h2>Ideas for what to play for</h2>
+<ul>
+  <li>First pick of the snacks, or the good seat on the sofa, each quarter</li>
+  <li>The losing side does the washing up</li>
+  <li>Small wrapped prizes, one per quarter and a bigger one for the final score</li>
+  <li>An office prize drawn the same way you’d run an <a href="/office-raffle/">office raffle</a></li>
+</ul>
+<p>Watching with a crowd that doesn’t care about football? Run a side game of <a href="/online-bingo/">online bingo</a> at halftime, or pick who does the snack run with a <a href="/horse-race-name-picker/">horse race</a>.</p>
+<h2>Before you charge for squares</h2>
+<p>This page is for fun. It doesn’t take payments or hold prizes. If you plan to charge for squares, even for a good cause, check your local rules first: in many places that counts as gambling or a raffle and may need a licence, or may not be allowed. This isn’t legal advice.</p>
+<p><small>SpinDraw isn’t affiliated with, endorsed by or sponsored by the NFL or any team. Super Bowl is a trademark of the National Football League.</small></p>
+
+      <h2>Questions</h2>
+      <div class="faq"><details><summary>Is this football squares generator free?</summary><p>Yes. Filling the grid, drawing the numbers, checking winners and printing are all free, with no sign-up.</p></details><details><summary>When should the numbers be drawn?</summary><p>After every square is claimed. If people can see the numbers first, they’ll pick the squares most likely to win. Here the draw only happens once the names are locked.</p></details><details><summary>Who wins at the end of a quarter?</summary><p>Take the last digit of each team’s score. The square where the top team’s digit and the side team’s digit meet wins. With a score of 17 to 10, that’s 7 and 0.</p></details><details><summary>How do football squares work with overtime?</summary><p>Usually the final score, overtime included, replaces the 4th quarter score. Agree on it before kickoff.</p></details><details><summary>Can I print the squares?</summary><p>Yes. Print the grid with names and numbers, or print a blank one and fill it in by hand. It fits one landscape page.</p></details><details><summary>Can the same person win more than once?</summary><p>Yes. If the score doesn’t change between quarters, or the same last digits come up again, the same square wins again.</p></details><details><summary>Does everyone need the same number of squares?</summary><p>No. Share all 100 evenly, or write “Ana x5” to give someone five squares.</p></details></div>
+    </article>
+    <section class="section" style="margin-top:48px">
+      <div class="section-head"><h2>More ways to pick a winner</h2></div>
+      <div class="grid"><a class="card" href="/random-name-picker/"><h3>Random name picker wheel</h3><p>Free random name picker wheel: paste a list, spin to pick a name, and draw multiple winners in a row. Weighted entries, comment import, no sign-up.</p><span class="go">Play →</span></a><a class="card" href="/ball-race-name-picker/"><h3>Marble race name picker</h3><p>Free marble race name picker: every name gets a ball and races to the finish. Pick one winner or a full finishing order, like a fantasy draft order.</p><span class="go">Play →</span></a><a class="card" href="/horse-race-name-picker/"><h3>Horse race name picker</h3><p>Free horse race name picker: every name gets a horse and jockey in a virtual race. Pick a winner or a full finishing order for your draft. Up to 100 names.</p><span class="go">Play →</span></a><a class="card" href="/battle-royale-name-picker/"><h3>Battle royale name picker</h3><p>Free battle royale name picker: up to 100 names become pixel fighters, and the last one standing wins. A fair name battle simulator for raffles and streams.</p><span class="go">Play →</span></a><a class="card" href="/slot-machine-name-picker/"><h3>Slot machine name picker</h3><p>Free slot machine name picker, like a fruit machine for names: pull the lever and the reels land on a random winner. Any list size, up to 50 winners.</p><span class="go">Play →</span></a><a class="card" href="/random-bracket-generator/"><h3>Random bracket generator</h3><p>Free random bracket generator with names: paste 2 to 64 names and watch a single-elimination tournament of pixel duels crown a champion. Up to 4 winners.</p><span class="go">Play →</span></a><a class="card" href="/lucky-draw/"><h3>Lucky draw generator</h3><p>Free lucky draw generator: enter a raffle ticket range or paste names, skip unsold numbers and draw up to 50 winners on a big screen, with proof it was fair.</p><span class="go">Play →</span></a><a class="card" href="/online-bingo/"><h3>Online bingo</h3><p>Free online bingo: a bingo caller for your big screen, cards on players’ phones or printed, 75-ball and 90-ball. For Zoom, parties and classrooms.</p><span class="go">Play →</span></a></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Guides and ideas</h2></div>
+      <div class="grid"><a class="card" href="/office-raffle/"><h3>Office raffle</h3><p>Run your holiday party raffle, door prizes or team giveaway on the big screen or in a video call. Free, no sign-up, with proof the draw was fair.</p><span class="go">Read →</span></a><a class="card" href="/blog/fun-ways-to-pick-a-winner/"><h3>Fun ways to pick a winner for raffles, classes and parties</h3><p>Fun ways to pick a winner for raffles, giveaways, classes and parties: a wheel, slot machine, races, pixel battle, bracket and classic offline ideas.</p><span class="go">Read →</span></a><a class="card" href="/blog/are-name-picker-games-fair/"><h3>Are name picker games fair? Marble races, battles and wheels explained</h3><p>Marble races and battle royale name pickers are fun, but many don’t give every entry the same odds. How to tell, and how to run a fair game draw.</p><span class="go">Read →</span></a></div>
+    </section>
+  </div>
+  <footer class="site page">
+    <div>
+      <a class="brand" href="/"><span class="brand-mark"></span>SpinDraw</a>
+      <p>The free raffle wheel for every draw: office raffles, family picks, events and live streams. Fair results anyone can check.</p>
+      <p style="margin-top:16px">SpinDraw is free. Tips keep it running.</p>
+      <div style="margin-top:10px"><a class="kofi-btn" href="https://ko-fi.com/M5P629543M" target="_blank" rel="noopener" data-kofi="footer"><img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="" width="20" height="13">Buy me a coffee</a></div>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <ul><li><a href="/random-name-picker/">Random name picker wheel</a></li><li><a href="/ball-race-name-picker/">Marble race name picker</a></li><li><a href="/horse-race-name-picker/">Horse race name picker</a></li><li><a href="/battle-royale-name-picker/">Battle royale name picker</a></li><li><a href="/slot-machine-name-picker/">Slot machine name picker</a></li><li><a href="/random-bracket-generator/">Random bracket generator</a></li><li><a href="/lucky-draw/">Lucky draw generator</a></li><li><a href="/football-squares/">Football squares generator</a></li><li><a href="/online-bingo/">Online bingo</a></li><li><a href="/office-raffle/">Office raffle</a></li><li><a href="/secret-santa-name-picker/">Secret Santa &amp; gift exchange</a></li><li><a href="/classroom-name-picker/">Classroom name picker</a></li><li><a href="/facebook-live-raffle/">Facebook Live raffle</a></li><li><a href="/tiktok-live-giveaway-wheel/">TikTok LIVE giveaway</a></li><li><a href="/obs-spin-wheel/">OBS spin wheel overlay</a></li><li><a href="/youtube-live-giveaway/">YouTube Live giveaway</a></li><li><a href="/random-name-picker-alternatives/">Name picker alternatives compared</a></li><li><a href="/picker-wheel-alternative/">Picker Wheel alternative</a></li><li><a href="/wheel-of-names-alternative/">Wheel of Names alternative</a></li></ul>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="/app.html">Name picker app</a></li>
+        <li><a href="/blog/">Blog and resources</a></li>
+        <li><a href="/verify.html">Verify a draw</a></li>
+        <li><a href="/patch-notes/">Patch notes</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/js/theme.js?v=98a8f19e0c"></script>
+</body>
+</html>
