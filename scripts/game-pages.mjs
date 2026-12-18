@@ -340,6 +340,76 @@ export const GAME_GUIDES = [
     ],
   },
   {
+    slug: 'lucky-draw',
+    play: 'slot',
+    fill: 'tickets',
+    nav: 'Lucky draw generator',
+    short: 'Lucky Draw',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+    title: 'Lucky Draw Generator: Names or Ticket Numbers | SpinDraw',
+    description: 'Free lucky draw generator: enter a raffle ticket range or paste names, skip unsold numbers and draw up to 50 winners on a big screen, with proof it was fair.',
+    h1: 'Lucky draw generator for ticket numbers or names',
+    lede: 'Type your first and last ticket number, skip the ones you didn’t sell, and pull the lever. Draw one winner or fifty, on a projector or a video call, and share a link that proves the draw was fair.',
+    answer: 'A lucky draw generator picks random winners from a list of names or raffle ticket numbers. In SpinDraw, enter the first and last ticket number, leave out any unsold ones, choose how many winners you want and press Pull the lever. It’s free, takes up to 10,000 ticket numbers, and gives you a link anyone can use to check the draw.',
+    glance: [
+      ['Draws from', 'Ticket numbers, names, a CSV file or a Google Sheet'],
+      ['Ticket range', 'Up to 10,000 numbers, with leading zeros if your stubs have them'],
+      ['Unsold tickets', 'Skip single numbers or ranges, like 12, 40-45'],
+      ['Winners', 'Up to 50 in one run, each matched to a prize'],
+      ['Proof', 'A code before the draw and a verify link after it'],
+      ['Price', 'Free, no sign-up'],
+    ],
+    stepsTitle: 'How to run a lucky draw with ticket numbers',
+    steps: [
+      'In the <strong>Entries</strong> tab above, open <strong>Raffle ticket numbers</strong> and type the first and last number. Type 001 instead of 1 if your tickets have leading zeros.',
+      'Add any <strong>unsold numbers</strong> to skip, such as <em>12, 40-45</em>, and click <strong>Fill the list</strong>.',
+      'List your prizes in the <strong>Prizes</strong> tab in the order you’ll draw them, and set <strong>How many winners?</strong> under the machine.',
+      'Click <strong>Lock entries</strong> in the Draw tab so everyone can see the code before anything moves.',
+      'Press <strong>Pull the lever</strong> or Space. Click <strong>Present</strong> for the big screen.',
+      'When you’re done, press <strong>Finish &amp; copy verify link</strong> and send it to everyone who bought a ticket.',
+    ],
+    body: `
+<h2>What if the winning ticket wasn’t sold?</h2>
+<p>It’s the most common hitch in a ticket raffle. There are two ways to handle it:</p>
+<ul>
+  <li><strong>Before the draw:</strong> put the unsold numbers in the skip box. They never enter the draw, so every pull lands on a ticket someone holds.</li>
+  <li><strong>During the draw:</strong> if nobody has the number, or the holder has gone home, press <strong>No-show</strong>. SpinDraw takes that ticket out, draws a new one for the same prize, and records both in the results.</li>
+</ul>
+<p>Decide which you’ll use, and say it out loud before the first pull. Changing the rule halfway is what makes people suspicious.</p>
+<h2>Ticket numbers or names?</h2>
+<div class="table-scroll"><table class="compare">
+  <thead><tr><th></th><th>Ticket numbers</th><th>Names</th></tr></thead>
+  <tbody>
+    <tr><td>Best for</td><td>Paper tickets sold or handed out at the door</td><td>Staff lists, sign-up sheets, online entries</td></tr>
+    <tr><td>Setting up</td><td>Type a range</td><td>Paste a list, or import a CSV or Google Sheet</td></tr>
+    <tr><td>Extra chances</td><td>One ticket per chance</td><td>Write “Name x3”, or use a Tickets column</td></tr>
+    <tr><td>Finding the winner</td><td>Someone in the room holds the stub</td><td>You already know who won</td></tr>
+    <tr><td>Privacy on screen</td><td>No names shown</td><td>Names are on screen</td></tr>
+  </tbody>
+</table></div>
+<h2>Running it at a company dinner or party</h2>
+<ul>
+  <li><strong>Start small.</strong> Draw the consolation prizes in one run of ten or twenty, then slow down for the big ones.</li>
+  <li><strong>Save the grand prize for last,</strong> and set the game length to Epic in the Style tab for a longer pull.</li>
+  <li><strong>Read the number twice.</strong> Give people a minute to check their stubs. The claim timer in the Prizes tab counts it down on screen.</li>
+  <li><strong>Dress it up.</strong> The Christmas and New Year themes restyle the machine without touching the odds.</li>
+</ul>
+<p>Our <a href="/office-raffle/">office raffle guide</a> covers remote teams and your own branding. Want names racing each other instead? Put up to 100 of them in a <a href="/horse-race-name-picker/">horse race</a> or a <a href="/ball-race-name-picker/">marble race</a>.</p>
+<h2>How do people know it wasn’t rigged?</h2>
+<p>When you lock the list, SpinDraw shows a code that commits to the tickets and to a secret random seed. Nothing can be added, removed or re-rolled after that without breaking the code. When you finish, the verify link reveals the seed and re-runs every pick in the visitor’s own browser. This is known as a <a href="https://en.wikipedia.org/wiki/Commitment_scheme" rel="noopener">commitment scheme</a>.</p>
+<h2>Selling tickets? Check the rules first</h2>
+<p>A free lucky draw for staff or guests is usually simple. Once people pay for a chance to win, it may count as a lottery, and many places ask for a licence or permit. The UK Gambling Commission, for example, explains <a href="https://www.gamblingcommission.gov.uk/public-and-players/guide/page/types-of-lottery-you-can-run-without-a-licence" rel="noopener">which lotteries you can run without a licence</a>. Check what applies where you are. This page isn’t legal advice.</p>`,
+    faq: [
+      ['How do I pick a random raffle ticket number?', 'Open Raffle ticket numbers, type the first and last number you sold, click Fill the list and press Pull the lever. Every ticket in the range has the same chance.'],
+      ['Can I leave out tickets that weren’t sold?', 'Yes. Type single numbers or ranges in the skip box, like 12, 40-45, and they never enter the draw.'],
+      ['How many winners can a lucky draw have?', 'Up to 50 in one run, and you can run it again for more. A ticket that has won leaves the draw, so it can’t win twice.'],
+      ['Can I use names instead of numbers?', 'Yes. Paste one name per line, or import a CSV file or a Google Sheet. Write “Name x3” to give someone three entries.'],
+      ['Is the lucky draw generator free?', 'Yes. There’s no sign-up, and your list stays in your browser unless you share a verify link or proof file.'],
+      ['Does it work on a projector or in a video call?', 'Yes. Click Present for a clean full-screen view, or share your screen in Zoom, Google Meet or Microsoft Teams.'],
+    ],
+  },
+  {
     slug: 'online-bingo',
     play: 'bingo',
     nav: 'Online bingo',

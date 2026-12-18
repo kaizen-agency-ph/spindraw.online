@@ -1,15 +1,15 @@
 {
   "/": {
-    "key": "ad8de371de51984f",
+    "key": "ea173004f65d6223",
     "date": "2026-12-18"
   },
   "/app.html": {
-    "key": "e688f7733b692166",
+    "key": "484f3974c0906157",
     "date": "2026-12-18"
   },
   "/blog/": {
-    "key": "3dae7d53530fa5c0",
-    "date": "2026-12-07"
+    "key": "0e5145e5bf1551e8",
+    "date": "2026-12-18"
   },
   "/blog/pick-a-random-winner-in-excel-google-sheets/": {
     "key": "0f2903704aa5d710",
@@ -20,8 +20,8 @@
     "date": "2026-12-07"
   },
   "/blog/new-year-raffle-ideas/": {
-    "key": "2a0db05e8bc26569",
-    "date": "2026-12-07"
+    "key": "8f9449e8e0a9537e",
+    "date": "2026-12-18"
   },
   "/blog/office-christmas-raffle-ideas/": {
     "key": "6880a09315ca874d",
@@ -44,35 +44,39 @@
     "date": "2026-12-07"
   },
   "/random-name-picker/": {
-    "key": "cdf51e549c72ed01",
+    "key": "722b2ea3938e4b3d",
     "date": "2026-12-18"
   },
   "/ball-race-name-picker/": {
-    "key": "852f9bde17f19718",
+    "key": "76a2ea50395de132",
     "date": "2026-12-18"
   },
   "/horse-race-name-picker/": {
-    "key": "c5d697fd365746df",
+    "key": "8386d06b47e99153",
     "date": "2026-12-18"
   },
   "/battle-royale-name-picker/": {
-    "key": "5bb5ebde10d8c716",
+    "key": "336b9f52c7d97db4",
     "date": "2026-12-18"
   },
   "/slot-machine-name-picker/": {
-    "key": "2cc18cf8d603a784",
+    "key": "b5c8762a5d530b85",
     "date": "2026-12-18"
   },
   "/random-bracket-generator/": {
-    "key": "5d64522e93807e64",
+    "key": "367c09dd0110752f",
+    "date": "2026-12-18"
+  },
+  "/lucky-draw/": {
+    "key": "34483a8507e79f00",
     "date": "2026-12-18"
   },
   "/online-bingo/": {
-    "key": "f50464d4dd305c2f",
+    "key": "8c30b534ce307fc0",
     "date": "2026-12-18"
   },
   "/office-raffle/": {
-    "key": "e9c7f1cccf2ff6e6",
+    "key": "b7d91f660672e9ad",
     "date": "2026-12-18"
   },
   "/secret-santa-name-picker/": {
@@ -112,7 +116,7 @@
     "date": "2026-12-07"
   },
   "/patch-notes/": {
-    "key": "85d4dce9c0df4fee",
+    "key": "dec65f58e31296e3",
     "date": "2026-12-18"
   },
   "/about/": {

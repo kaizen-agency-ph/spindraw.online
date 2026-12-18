@@ -4,7 +4,7 @@ import { drawWinnerCard } from './winner-card.js';
 import { SEASONS, SEASON_IDS, seasonOf } from './games/seasons.js';
 import { fileToDataURL, loadAll } from './images.js';
 import * as fair from './fair.js';
-import { parseText, buildEntries, csvToItems, sheetCsvUrl, toCSV } from './intake.js';
+import { parseText, buildEntries, csvToItems, sheetCsvUrl, toCSV, ticketNumbers, ticketRange } from './intake.js';
 import { Channel } from './sync.js';
 import { confetti, sound, audioBlocked } from './fx.js';
 import { createGame, MAX_PLAYERS, MAX_WINNERS, BRACKET_MAX, BRACKET_WINNERS } from './games/index.js';
@@ -54,6 +54,12 @@ if (['wheel', 'race', 'horse', 'battle', 'slot', 'bracket'].includes(document.bo
   if (['wheel', 'race', 'horse', 'battle', 'slot', 'bracket'].includes(m)) S.mode = m;
   if (SEASON_IDS.includes(t)) S.theme = { ...S.theme, season: t };
   if (q.has('mode') || q.has('theme')) { save(); history.replaceState(null, '', location.pathname + location.hash); }
+}
+// The lucky draw page starts on ticket numbers, but never over a list someone has already made.
+if (document.body.dataset.fill === 'tickets') {
+  document.querySelector('#ticketBox').open = true;
+  document.querySelector('#ticketFrom').value = '001';
+  if (S.rawText === SAMPLE && !S.locked) { S.rawText = ticketNumbers('001', '100').numbers.join('\n'); S.entries = []; }
 }
 let spinning = false;
 const overlays = new Map(); // overlay id → last seen
@@ -318,7 +324,7 @@ async function reveal() {
     addLog(`Raffle finished. Seed revealed: ${S.locked.seed}`);
   }
   S.linkMade = Date.now();
-  S.verifyUrl = new URL(`/verify.html#d=${await fair.encodePayload(proofPayload())}`, location.origin).href;
+  S.verifyUrl = new URL(`/verify.html#d=${await fair.encodePayload(linkPayload())}`, location.origin).href;
   update();
 }
 
@@ -334,6 +340,12 @@ const proofPayload = () => ({
   removeWinners: S.removeWinners,
   draws: S.draws.map(({ prize, winner, status, at, m }) => ({ prize, winner, status, at, ...(m ? { m } : {}) })),
 });
+
+// The link version: a plain run of ticket numbers travels as its range, or the link gets far too long.
+function linkPayload() {
+  const { entries, ...p } = proofPayload(), tix = entries.every(e => e[1] === 1) && ticketRange(entries.map(e => e[0]));
+  return tix ? { ...p, tix } : { ...p, entries };
+}
 
 function newRaffle() {
   if (S.draws.length && !S.revealed && !confirm('This raffle has winners but no verify link yet. Start over anyway?')) return;
@@ -503,7 +515,7 @@ function render() {
   $('#overlayUrl').value = overlayUrl();
 
   $('#keywordWrap').hidden = S.format === 'lines';
-  ['#format', '#rawText', '#keyword', '#dedupe', '#csvFile', '#sheetUrl', '#sheetBtn', '#clearEntries'].forEach(id => { $(id).disabled = locked; });
+  ['#format', '#rawText', '#keyword', '#dedupe', '#csvFile', '#sheetUrl', '#sheetBtn', '#clearEntries', '#ticketFill'].forEach(id => { $(id).disabled = locked; });
   $('#lockedNote').hidden = !locked;
   $('#removeWinners').disabled = drawn;
   $('#salt').disabled = drawn || S.revealed;
@@ -607,6 +619,15 @@ $('#rawText').addEventListener('input', e => { S.rawText = e.target.value; save(
 $('#keyword').addEventListener('input', e => { S.keyword = e.target.value; save(); applySoon(); });
 $('#dedupe').addEventListener('change', e => { S.dedupe = e.target.checked; applyEntries(); });
 $('#clearEntries').addEventListener('click', () => { S.rawText = ''; applyEntries(); });
+
+$('#ticketFill').addEventListener('click', () => {
+  const r = ticketNumbers($('#ticketFrom').value, $('#ticketTo').value, $('#ticketSkip').value);
+  if (r.error) return toast(r.error);
+  S.rawText = r.numbers.join('\n');
+  S.format = 'lines';
+  applyEntries();
+  toast(`${r.numbers.length.toLocaleString('en')} tickets in the draw${r.skipped ? `, ${r.skipped.toLocaleString('en')} unsold skipped` : ''}`);
+});
 
 $('#csvFile').addEventListener('change', async e => {
   const f = e.target.files[0];

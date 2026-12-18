@@ -1,4 +1,5 @@
 import * as fair from './fair.js';
+import { ticketNumbers } from './intake.js';
 
 const $ = s => document.querySelector(s);
 const SHOW = 600;
@@ -172,6 +173,11 @@ async function main() {
     try { const { renderBingo } = await import('./bingo/verify.js'); await renderBingo(p, true); }
     catch { fail('This bingo link is damaged or incomplete. Copy the whole link and try again.'); }
     return;
+  }
+  if (Array.isArray(p.tix)) {
+    const { numbers } = ticketNumbers(...p.tix.map(String));
+    if (!numbers) return fail('This link is damaged or cut off. Copy the whole link and try again.');
+    p.entries = numbers.map(n => [n, 1]);
   }
   run(p, true);
 }

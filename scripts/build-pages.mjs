@@ -74,7 +74,7 @@ const GUIDES = [
   <li>Choosing which charity gets the team’s donation</li>
 </ul>
 <h2>For the Christmas or New Year party</h2>
-<p>Seasonal themes dress up the draw without changing anyone’s odds. Put every name in a Santa hat for a <a href="/horse-race-name-picker/?theme=christmas">reindeer race</a>, spin a <a href="/random-name-picker/?theme=christmas">Christmas wheel</a>, or close the year with a <a href="/horse-race-name-picker/?theme=newyear">New Year race</a>. For a long list of lucky draw winners, the <a href="/slot-machine-name-picker/?theme=christmas">slot machine</a> takes thousands of names and pulls up to 50 winners.</p>
+<p>Seasonal themes dress up the draw without changing anyone’s odds. Put every name in a Santa hat for a <a href="/horse-race-name-picker/?theme=christmas">reindeer race</a>, spin a <a href="/random-name-picker/?theme=christmas">Christmas wheel</a>, or close the year with a <a href="/horse-race-name-picker/?theme=newyear">New Year race</a>. For a long list of lucky draw winners, the <a href="/lucky-draw/">lucky draw generator</a> takes thousands of names or ticket numbers and pulls up to 50 winners.</p>
 <h2>Remote and hybrid teams</h2>
 <p>Everyone sees the same wheel when you share your screen, wherever they are. Turn on the <strong>claim timer</strong> so a winner who has stepped away gets a minute to reply, and press R to redraw if they don’t. People in other time zones who missed it can open the verify link later and check the result themselves.</p>
 <h2>Make it look like your company</h2>
@@ -692,7 +692,7 @@ const PATCHES = [
   {
     id: 'wheel', name: 'Wheel', icon: 'wheel', guide: '/random-name-picker/',
     log: [
-      { v: '1.5', date: '2026-12-19', title: 'Share the winner', notes: [
+      { v: '1.5', date: '2026-12-18', title: 'Share the winner', notes: [
         ['new', 'Save or share a winner image after every draw, in every game, with the last frame of the game on it and Christmas or New Year colours when a theme is on.'],
         ['improved', 'The start button is always on screen, on phones and laptops, and it says why whenever it’s switched off.'],
         ['new', 'Finish a raffle and copy its verify link in one press, right under the winner.'],
@@ -1417,7 +1417,7 @@ for (const g of GUIDES.filter(x => x.play)) {
   swap(/<meta property="og:image:height" content="[^"]*">/, `<meta property="og:image:height" content="900">`);
   swap(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(`SpinDraw ${g.nav}`)}">`);
   swap(/(<link rel="stylesheet" href="\/css\/style.css(?:\?v=\w+)?">)/, `$1\n  <link rel="stylesheet" href="/css/site.css">\n  ${schema.map(ld).join('\n  ')}`);
-  swap(/<body([^>]*)>/, `<body$1 data-start-mode="${g.play}">`);
+  swap(/<body([^>]*)>/, `<body$1 data-start-mode="${g.play}"${g.fill ? ` data-fill="${g.fill}"` : ''}>`);
   html = html.replace(/\s*<h1 class="sr-only">[^<]*<\/h1>/, '');
   swap(/<main class="(app|bingo-app)">/, `<div class="game-intro"><div class="crumbs"><a href="/">SpinDraw</a> / ${esc(cap(g.nav))}</div><h1 class="game-intro-title">${esc(g.h1)}</h1><p class="game-intro-lede">${esc(g.lede)}</p></div>\n  <main class="$1">`);
   swap(/<\/main>/, `</main>

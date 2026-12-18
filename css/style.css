@@ -389,3 +389,9 @@ html[data-banner] .site-banner-x:hover { background: rgba(255, 255, 255, .15); }
 .bingo-page .fb { position: relative; left: 0; bottom: 0; padding: 8px 20px 28px; }
 .share-row { scroll-margin-bottom: 14px; }
 .stage.has-winner .ticker { display: none; }
+
+.ticket-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); padding: 0 12px; }
+.ticket-box summary { padding: 9px 0; font-weight: 500; font-size: .9rem; cursor: pointer; }
+.ticket-box[open] { padding-bottom: 12px; display: grid; gap: 10px; }
+.ticket-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ticket-box > * + * { margin-top: 8px; }

@@ -42,7 +42,15 @@ function ink(hex) {
   return l > 150 ? '#14151a' : '#fdfcf7';
 }
 
-const initials = name => { const p = String(name).trim().split(/\s+/); return (p.length > 1 ? p[0][0] + p[p.length - 1][0] : String(name).slice(0, 2)).toUpperCase(); };
+// Initials for people. A ticket number is shown whole: "43" for ticket 437 would be a different ticket.
+const isNumber = name => /^\d+$/.test(String(name).trim());
+const initials = name => { if (isNumber(name)) return String(name).trim(); const p = String(name).trim().split(/\s+/); return (p.length > 1 ? p[0][0] + p[p.length - 1][0] : String(name).slice(0, 2)).toUpperCase(); };
+
+// Shrinks the current font so a long ticket number stays inside its ball or coin.
+function shrinkTo(g, text, max) {
+  const w = g.measureText(text).width;
+  if (w > max) g.font = g.font.replace(/([\d.]+)px/, (_, px) => `${Math.max(1, px * max / w)}px`);
+}
 
 function fit(g, text, max) {
   if (g.measureText(text).width <= max) return text;
@@ -440,6 +448,7 @@ class RaceView extends View {
     g.font = `800 ${r * 0.72}px 'Geist', system-ui, sans-serif`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = ink(col);
+    shrinkTo(g, initials(this.name(slot)), r * 1.6);
     g.fillText(initials(this.name(slot)), 0, r * 0.03);
     g.restore();
   }
@@ -510,6 +519,7 @@ class RaceView extends View {
       ballBody(g, p.x, p.y, R, col, look.ball, leads ? 5 : 2.5, leads ? '#ffffff' : '#0f1013');
       g.font = `700 ${R * 0.92}px 'Geist', system-ui, sans-serif`;
       g.fillStyle = ink(col);
+      shrinkTo(g, initials(this.name(i)), R * 1.7);
       g.fillText(initials(this.name(i)), p.x, p.y + 1);
     }
     // Every ball keeps a name; labels shrink when it's crowded, and the leaders' go on top.
@@ -1204,6 +1214,7 @@ class SlotView extends View {
     g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill();
     g.lineWidth = r * 0.12; g.strokeStyle = '#b98900'; g.stroke();
     g.font = `800 ${r * 0.7}px 'Geist', system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    shrinkTo(g, initials(this.name(slot)), r * 1.6);
     g.fillStyle = '#7a5a00'; g.fillText(initials(this.name(slot)), 0, r * 0.04);
     g.restore();
   }
@@ -1290,7 +1301,7 @@ class SlotView extends View {
     g.font = `600 ${tf}px 'Geist', system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#f4f4f5';
     const tray = this.won.length ? (this.won.length > 1 ? `Winners: ${this.won.map(s => this.name(s)).join(', ')}` : `Winner: ${this.name(this.won[0])}`)
-      : this.live ? 'Good luck!' : `${this.pool.length} name${this.pool.length === 1 ? '' : 's'} on the reel`;
+      : this.live ? 'Good luck!' : `${this.pool.length} ${this.pool.every(e => isNumber(e.name)) ? 'ticket' : 'name'}${this.pool.length === 1 ? '' : 's'} on the reel`;
     g.fillText(fit(g, tray, W * 0.84), x0 + W / 2, ty + H * 0.06);
     this.footer(FOOT.slot);
   }

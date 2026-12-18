@@ -151,3 +151,37 @@ export function toCSV(rows) {
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   }).join(',')).join('\n');
 }
+
+// Raffle ticket numbers from a range, minus the ones that weren't sold ("12, 40-45").
+// A leading zero in either box (001 to 500) keeps every number the same length, like the stubs.
+export const MAX_TICKETS = 10000;
+export function ticketNumbers(from, to, unsold = '') {
+  const a = String(from).trim(), b = String(to).trim();
+  if (!/^\d{1,9}$/.test(a) || !/^\d{1,9}$/.test(b)) return { error: 'Type the first and last ticket number.' };
+  const lo = +a, hi = +b;
+  if (hi < lo) return { error: 'The last number is smaller than the first.' };
+  if (hi - lo + 1 > MAX_TICKETS) return { error: `That’s more than ${MAX_TICKETS.toLocaleString('en')} tickets. Split the draw into smaller ranges.` };
+  const skip = new Set();
+  for (const part of String(unsold).split(/[\s,;]+/).filter(Boolean)) {
+    const m = part.match(/^(\d{1,9})(?:[-–](\d{1,9}))?$/);
+    if (!m || (m[2] && +m[2] < +m[1])) return { error: `“${part}” isn’t a number or a range like 40-45.` };
+    for (let n = Math.max(lo, +m[1]); n <= Math.min(hi, +(m[2] ?? m[1])); n++) skip.add(n);
+  }
+  const width = /^0\d/.test(a) || /^0\d/.test(b) ? Math.max(a.length, b.length) : 0, numbers = [];
+  for (let n = lo; n <= hi; n++) if (!skip.has(n)) numbers.push(String(n).padStart(width, '0'));
+  return numbers.length ? { numbers, skipped: skip.size } : { error: 'Every number in that range is marked as unsold.' };
+}
+
+// The reverse: a list that is exactly a run of ticket numbers, as [first, last, unsold], so a
+// verify link can carry three short values instead of thousands of names. Null for anything else.
+export function ticketRange(names) {
+  if (names.length < 20 || !names.every(n => /^\d{1,9}$/.test(n))) return null;
+  const gaps = [];
+  for (let i = 1; i < names.length; i++) {
+    const a = +names[i - 1] + 1, b = +names[i] - 1;
+    if (b < a - 1) return null;
+    if (b >= a) gaps.push(a === b ? `${a}` : `${a}-${b}`);
+  }
+  const range = [names[0], names.at(-1), gaps.join(' ')], { numbers } = ticketNumbers(...range);
+  return numbers?.length === names.length && numbers.every((n, i) => n === names[i]) ? range : null;
+}

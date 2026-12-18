@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { jsVersions, importMapTag } from '../scripts/js-versions.mjs';
 import * as fair from '../js/fair.js';
-import { parseText, buildEntries, csvToItems, sheetCsvUrl } from '../js/intake.js';
+import { parseText, buildEntries, csvToItems, sheetCsvUrl, ticketNumbers, ticketRange } from '../js/intake.js';
 import { makeRng, assignSlots } from '../js/games/rng.js';
 import { RaceSim, preRunRace, SECTION_KINDS } from '../js/games/race-sim.js';
 import { BattleSim, preRunBattle } from '../js/games/battle-sim.js';
@@ -403,6 +403,27 @@ await test('bracket: the match report rebuilds the drawn winners in order', () =
   const r = matchReport({ mode: 'bracket', length: 'quick', count: 3, seed: 'rep', pool, winnerIdxs: [4, 9, 2] });
   assert.deepEqual(r.standings, ['P4', 'P9', 'P2']);
   assert.equal(r.rounds.flat().length, r.rounds.length);
+});
+
+await test('raffle ticket numbers: ranges, zeros, unsold tickets and bad input', () => {
+  assert.deepEqual(ticketNumbers('1', '5').numbers, ['1', '2', '3', '4', '5']);
+  assert.deepEqual(ticketNumbers('001', '12', '2-9, 11').numbers, ['001', '010', '012']);
+  assert.deepEqual(ticketNumbers('98', '101', '1-98 500').numbers, ['99', '100', '101']);
+  assert.equal(ticketNumbers('98', '101', '1-98 500').skipped, 1);
+  assert.equal(ticketNumbers('1', '10000').numbers.length, 10000);
+  for (const bad of [['', '5'], ['a', '5'], ['9', '3'], ['1', '10001'], ['1', '5', 'x'], ['1', '5', '4-2'], ['1', '3', '1-3']]) assert.ok(ticketNumbers(...bad).error, bad.join());
+  // They must survive the normal list parser unchanged: one entry each, no "x3" or duplicates.
+  const { numbers } = ticketNumbers('001', '500'), { entries } = buildEntries(parseText(numbers.join('\n'), 'lines'));
+  assert.deepEqual(entries.map(e => e.name), numbers); assert.ok(entries.every(e => e.weight === 1));
+});
+
+await test('ticket ranges in verify links: rebuild the exact list, or refuse', () => {
+  for (const r of [['1', '10000', ''], ['001', '500', '12 40-45'], ['95', '130', '99-101'], ['0', '40', '']]) {
+    const { numbers } = ticketNumbers(...r), back = ticketRange(numbers);
+    assert.ok(back, r.join()); assert.deepEqual(ticketNumbers(...back).numbers, numbers);
+  }
+  const ok = ticketNumbers('1', '30').numbers;
+  for (const bad of [ok.slice(0, 5), [...ok, 'Ana'], [...ok].reverse(), [...ok, '30'], ['01', ...ok.slice(1)]]) assert.equal(ticketRange(bad), null);
 });
 
 await test('start button: every state that switches it off gives a reason', () => {
