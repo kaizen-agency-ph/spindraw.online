@@ -43,6 +43,28 @@ export function winningSquare(digits, top, side) {
   return digits.rows.indexOf(side % 10) * SIZE + digits.cols.indexOf(top % 10);
 }
 
+// "Winners now": a made-up game, so a group can get its four winners without waiting for a real one.
+// Every score comes from the same locked seed as the numbers, so it's fixed before the draw too.
+// Points a team adds in a quarter, out of 100: mostly nothing, a field goal or a touchdown.
+const POINTS = [[0, 38], [7, 25], [3, 19], [10, 6], [6, 4], [14, 4], [8, 2], [2, 1], [13, 1]];
+export async function playGame(seed, gHash, salt = '') {
+  if (!/^[0-9a-f]{64}$/.test(seed)) throw new Error('bad seed');
+  const key = await crypto.subtle.importKey('raw', fromHex(seed), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const roll = async (what, n) => {
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(`${VERSION}|${gHash}|${salt}|game|${what}`)));
+    let r = 0n;
+    for (let k = 0; k < 8; k++) r = (r << 8n) | BigInt(mac[k]);
+    return Number(r % BigInt(n));
+  };
+  const now = [0, 0], out = [];
+  for (let q = 0; q < 4; q++) {
+    for (const t of [0, 1]) { let r = await roll(`${q}|${t}`, 100); now[t] += POINTS.find(([, w]) => (r -= w) < 0)[0]; }
+    if (q === 3 && now[0] === now[1]) now[await roll('overtime', 2)] += 3; // settled by a field goal
+    out.push([...now]);
+  }
+  return out;
+}
+
 const shuffled = (list, rand) => {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }

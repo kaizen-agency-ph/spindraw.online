@@ -33,8 +33,10 @@ export async function renderSquares(p, fromLink) {
     out.style.color = match ? 'var(--ok)' : 'var(--coral)';
   });
 
+  // A made-up game is rebuilt from the seed. Scores from a real one are whatever the host entered.
+  const auto = p.mode === 'auto', scores = auto ? await Q.playGame(p.seed, gHash, salt) : Array.isArray(p.scores) ? p.scores : [];
   const wins = new Map(), rows = [];
-  (Array.isArray(p.scores) ? p.scores : []).slice(0, 4).forEach((s, k) => {
+  scores.slice(0, 4).forEach((s, k) => {
     const [a, b] = (Array.isArray(s) ? s : []).map(x => (/^\d{1,3}$/.test(x) ? +x : NaN)), i = Q.winningSquare(digits, a, b);
     if (i < 0) return;
     wins.set(i, [...(wins.get(i) ?? []), Q.PERIODS[k]]);
@@ -43,7 +45,7 @@ export async function renderSquares(p, fromLink) {
   const sec = $('#matchesSec');
   sec.hidden = false;
   sec.querySelector('h2').textContent = 'The grid';
-  $('#matchesNote').textContent = 'Find your square, then read its two numbers: one from the top, one from the side. Scores were typed in by the host.';
+  $('#matchesNote').textContent = 'Find your square, then read its two numbers: one from the top, one from the side. ' + (auto ? 'The four scores come from the same seed as the numbers. It’s a made-up game, not a real match.' : 'The scores were entered by the host.');
   const box = $('#matches'); box.innerHTML = '';
   const sheet = el('div', null, 'sq-sheet'), board = el('div', null, 'sq-board'), side = el('div', null, 'sq-side'), grid = el('div', null, 'sq-grid');
   side.append(el('span', teams[1]));

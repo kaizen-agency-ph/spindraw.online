@@ -554,6 +554,11 @@ const PATCHES = [
   {
     id: 'football-squares', name: 'Football Squares', icon: 'squares', guide: '/football-squares/',
     log: [
+      { v: '1.1', date: '2026-12-19', title: 'Winners, no typing', notes: [
+        ['new', 'Winners now: the page plays out a made-up game after the draw and shows all four winners by itself.'],
+        ['new', 'Real game: tap +7 or +3 as teams score and see who’s winning right now. No more typing scores.'],
+        ['improved', 'Type or paste names and go straight to the draw. The squares fill themselves.'],
+      ] },
       { v: '1.0', date: '2026-12-19', title: 'Pick your squares', notes: [
         ['new', 'A free 10 × 10 football squares grid. Tap squares to claim them, place a list at random, or share all 100 evenly.'],
         ['new', 'The numbers are drawn only after the names are locked, and the verify link lets anyone draw them again.'],

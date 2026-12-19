@@ -6,7 +6,7 @@ const tints = cells => new Map([...new Set(cells.filter(Boolean))].sort().map((n
 const short = name => { const p = name.split(' '); return (p.length > 1 ? [...p[0]][0] + [...p.at(-1)][0] : [...name].slice(0, 3).join('')); };
 
 // shown: how many of the 20 numbers are visible (top row first). wins: square -> ['Halftime', …].
-export function renderGrid(box, { cells, digits, shown = 20, wins = new Map(), button = false, teams }) {
+export function renderGrid(box, { cells, digits, shown = 20, wins = new Map(), leading = -1, button = false, teams }) {
   box.innerHTML = '';
   const tint = tints(cells);
   const add = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text != null) e.textContent = text; box.append(e); return e; };
@@ -17,7 +17,7 @@ export function renderGrid(box, { cells, digits, shown = 20, wins = new Map(), b
     num(digits?.rows[r], digits && SIZE + r < shown);
     for (let c = 0; c < SIZE; c++) {
       const i = r * SIZE + c, name = cells[i], won = wins.get(i);
-      const e = add(button ? 'button' : 'span', `sq-cell${name ? ' taken' : ''}${won ? ' won' : ''}`);
+      const e = add(button ? 'button' : 'span', `sq-cell${name ? ' taken' : ''}${won ? ' won' : ''}${i === leading ? ' leading' : ''}`);
       if (button) e.type = 'button';
       e.dataset.i = i;
       if (name) { e.style.setProperty('--tint', tint.get(name)); e.title = name; }
@@ -25,7 +25,7 @@ export function renderGrid(box, { cells, digits, shown = 20, wins = new Map(), b
       const ini = document.createElement('span'); ini.className = 'ini'; ini.textContent = name ? short(name) : ''; ini.setAttribute('aria-hidden', 'true');
       e.append(full, ini);
       const at = digits && shown >= 20 ? `, ${teams[0]} ${digits.cols[c]}, ${teams[1]} ${digits.rows[r]}` : `, row ${r + 1}, column ${c + 1}`;
-      e.setAttribute('aria-label', `${name || 'Empty square'}${at}${won ? `, winner: ${won.join(' and ')}` : ''}`);
+      e.setAttribute('aria-label', `${name || 'Empty square'}${at}${won ? `, winner: ${won.join(' and ')}` : i === leading ? ', winning now' : ''}`);
     }
   }
 }

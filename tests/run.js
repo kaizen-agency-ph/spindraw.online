@@ -430,6 +430,20 @@ await test('squares: every digit lands evenly on every position', async () => {
   assert.ok(same < 3, 'top and side are drawn separately');
 });
 
+await test('squares: the made-up game is fixed by the seed, reads like football, and favours no square', async () => {
+  const seed = 'f'.repeat(64), g = await SQ.playGame(seed, 'g', 'x');
+  assert.deepEqual(g, await SQ.playGame(seed, 'g', 'x')); assert.equal(g.length, 4);
+  const N = 4000, hits = Array(100).fill(0);
+  await Promise.all(Array.from({ length: N }, async () => {
+    const s = fair.newSeed(), [d, q] = await Promise.all([SQ.drawDigits(s, 'g'), SQ.playGame(s, 'g')]);
+    q.forEach(([a, b], k) => { if (k) assert.ok(a >= q[k - 1][0] && b >= q[k - 1][1]); assert.ok(a !== 1 && b !== 1 && a < 80 && b < 80); });
+    assert.notEqual(q[3][0], q[3][1]);
+    hits[SQ.winningSquare(d, ...q[3])]++;
+  }));
+  const chi = hits.reduce((s, c) => s + (c - N / 100) ** 2 / (N / 100), 0);
+  assert.ok(chi < 160, `chi-square ${chi.toFixed(1)}`); // df 99, p about 0.0001
+});
+
 await test('squares: winning square, random placing and even shares', () => {
   const d = { cols: [4, 7, 0, 1, 2, 3, 5, 6, 8, 9], rows: [9, 8, 0, 6, 5, 4, 3, 2, 1, 7] };
   assert.equal(SQ.winningSquare(d, 17, 10), 21);           // 7 is column 2, 0 is row 3
