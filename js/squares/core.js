@@ -56,11 +56,20 @@ export async function playGame(seed, gHash, salt = '') {
     for (let k = 0; k < 8; k++) r = (r << 8n) | BigInt(mac[k]);
     return Number(r % BigInt(n));
   };
-  const now = [0, 0], out = [];
-  for (let q = 0; q < 4; q++) {
-    for (const t of [0, 1]) { let r = await roll(`${q}|${t}`, 100); now[t] += POINTS.find(([, w]) => (r -= w) < 0)[0]; }
-    if (q === 3 && now[0] === now[1]) now[await roll('overtime', 2)] += 3; // settled by a field goal
-    out.push([...now]);
+  // A quarter that would land on a square that has already won is played again, so there are always
+  // four different winning squares. It only looks at the scores, never at who holds a square, so
+  // with the numbers shuffled every square still has the same chance.
+  const out = [], used = new Set();
+  for (let q = 0, now = [0, 0]; q < 4; q++) {
+    for (let take = 0; ; take++) {
+      const next = [...now];
+      for (const t of [0, 1]) { let r = await roll(`${q}|${t}|${take}`, 100); next[t] += POINTS.find(([, w]) => (r -= w) < 0)[0]; }
+      if (q === 3 && next[0] === next[1]) next[await roll(`overtime|${take}`, 2)] += 3; // settled by a field goal
+      const digits = `${next[0] % 10}${next[1] % 10}`;
+      if (used.has(digits)) continue;
+      used.add(digits); now = next; out.push(next);
+      break;
+    }
   }
   return out;
 }

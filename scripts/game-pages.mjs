@@ -447,7 +447,7 @@ export const GAME_GUIDES = [
 <p>Say the home team runs across the top and the away team down the side, and the quarter ends home 17, away 10. Look for 7 across the top and 0 down the side. Whoever holds that square wins the quarter.</p>
 <h2>Winners now, or a real game?</h2>
 <ul>
-  <li><strong>Winners now</strong> needs no match at all. After the numbers are drawn, the page plays out a made-up game, quarter by quarter, and names the four winners by itself. Use it at a party, in a classroom, or any day there’s no football on. The scores come from the same locked seed as the numbers, so they’re fixed before the draw, and every square has the same chance.</li>
+  <li><strong>Winners now</strong> needs no match at all. After the numbers are drawn, the page plays out a made-up game, quarter by quarter, and names the four winners by itself. Use it at a party, in a classroom, or any day there’s no football on. The scores come from the same locked seed as the numbers, so they’re fixed before the draw, and every square has the same chance. No square wins twice, so you always get four different winning squares.</li>
   <li><strong>Real game</strong> is for watch parties. Tap <strong>+7</strong> or <strong>+3</strong> when a team scores, and the grid shows who’s winning right now. Tap once more when the quarter ends to lock in that winner. A wrong tap can be undone.</li>
 </ul>
 <p>You can switch between the two, even after the numbers are drawn. The verify link says which one you used.</p>
@@ -455,7 +455,7 @@ export const GAME_GUIDES = [
 <p>Agree on these before kickoff. They cause nearly every argument.</p>
 <ul>
   <li><strong>Overtime:</strong> the usual rule is that the <a href="https://www.wikihow.com/Play-Football-Squares" rel="noopener">final score replaces the 4th quarter score</a>, overtime included. In Real game, keep tapping through overtime before you press <strong>Final score</strong>.</li>
-  <li><strong>The score doesn’t change:</strong> if a quarter ends with the same last digits as the one before, the same square wins again. That’s allowed in most games.</li>
+  <li><strong>The score doesn’t change:</strong> if a quarter ends with the same last digits as the one before, the same square wins again. Some groups allow it, and some draw new numbers for each quarter.</li>
   <li><strong>Nobody holds the winning square:</strong> decide whether the prize rolls over to the next quarter or goes to the nearest taken square. To avoid it, use <strong>Share all 100 evenly</strong> so no square is empty. In Winners now, the page offers to do that for you.</li>
 </ul>
 <h2>What are the best numbers to get?</h2>
@@ -501,7 +501,7 @@ export const GAME_GUIDES = [
       ['Do I have to type the scores?', 'No. Choose Winners now and all four winners appear on their own. For a real game, you tap +7 or +3 as teams score, and the page works out who wins.'],
       ['Does it load live scores from real games?', 'No. In Real game, you tap the points in as they happen. Winners now uses a made-up game, not a real match.'],
       ['Can I print the squares?', 'Yes. Print the grid with names and numbers, or print a blank one and fill it in by hand. It fits one landscape page.'],
-      ['Can the same person win more than once?', 'Yes. If the score doesn’t change between quarters, or the same last digits come up again, the same square wins again.'],
+      ['Can the same person win more than once?', 'Yes, if they hold more than one winning square. In a real game, the same square can also win again when the last digits repeat. In Winners now, no square wins twice.'],
       ['Does everyone need the same number of squares?', 'No. Share all 100 evenly, or write “Ana x5” to give someone five squares.'],
     ],
   },
